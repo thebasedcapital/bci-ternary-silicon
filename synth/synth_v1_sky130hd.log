@@ -1,0 +1,3523 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+post (git sha1 ce77108c5df1b0fb4cbe2edbc2953d702f792bff, Release, AppleClang clang++ 21.0.0.21000401)
+
+-- Running command `
+read_verilog bci_ternary_core.v;
+synth -nofsm -top bci_ternary_core;
+stat;
+read_liberty -lib pdk/sky130_fd_sc_hd__tt_025C_1v80.lib;
+dfflibmap -liberty pdk/sky130_fd_sc_hd__tt_025C_1v80.lib;
+abc -liberty pdk/sky130_fd_sc_hd__tt_025C_1v80.lib;
+clean;
+stat -liberty pdk/sky130_fd_sc_hd__tt_025C_1v80.lib;
+' --
+
+1. Executing Verilog-2005 frontend: bci_ternary_core.v
+Parsing Verilog input from `bci_ternary_core.v' to AST representation.
+Generating RTLIL representation for module `\bci_ternary_core'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \bci_ternary_core
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \bci_ternary_core
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $bci_ternary_core.v:323$proc$431 in module bci_ternary_core.
+Marked 1 switch rules as full_case in process $bci_ternary_core.v:322$proc$422 in module bci_ternary_core.
+Marked 7 switch rules as full_case in process $bci_ternary_core.v:316$proc$382 in module bci_ternary_core.
+Marked 3 switch rules as full_case in process $bci_ternary_core.v:315$proc$357 in module bci_ternary_core.
+Marked 3 switch rules as full_case in process $bci_ternary_core.v:314$proc$332 in module bci_ternary_core.
+Marked 1 switch rules as full_case in process $bci_ternary_core.v:302$proc$322 in module bci_ternary_core.
+Marked 1 switch rules as full_case in process $bci_ternary_core.v:296$proc$313 in module bci_ternary_core.
+Marked 1 switch rules as full_case in process $bci_ternary_core.v:290$proc$303 in module bci_ternary_core.
+Marked 1 switch rules as full_case in process $bci_ternary_core.v:272$proc$295 in module bci_ternary_core.
+Marked 1 switch rules as full_case in process $bci_ternary_core.v:271$proc$287 in module bci_ternary_core.
+Marked 1 switch rules as full_case in process $bci_ternary_core.v:270$proc$279 in module bci_ternary_core.
+Marked 1 switch rules as full_case in process $bci_ternary_core.v:269$proc$271 in module bci_ternary_core.
+Marked 27 switch rules as full_case in process $bci_ternary_core.v:329$proc$105 in module bci_ternary_core.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 60 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~55 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:323$proc$431'.
+     1/1: $1\sym_shr$func$bci_ternary_core.v:323$27.$result[31:0]$435
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:322$proc$422'.
+     1/1: $1\sym_shr$func$bci_ternary_core.v:322$26.$result[31:0]$426
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:316$proc$382'.
+     1/7: $2\tanh_q15$func$bci_ternary_core.v:316$24.$result[16:0]$421
+     2/7: $1\tanh_q15$func$bci_ternary_core.v:316$24.$result[16:0]$419
+     3/7: $3\sigmoid_q15$func$bci_ternary_core.v:143$25.pos[15:0]$411
+     4/7: $2\sigmoid_q15$func$bci_ternary_core.v:143$25.pos[15:0]$407
+     5/7: $1\sigmoid_q15$func$bci_ternary_core.v:143$25.pos[15:0]$403
+     6/7: $2\tanh_q15$func$bci_ternary_core.v:316$24.xc[31:0]$398
+     7/7: $1\tanh_q15$func$bci_ternary_core.v:316$24.xc[31:0]$396
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:315$proc$357'.
+     1/3: $3\sigmoid_q15$func$bci_ternary_core.v:315$23.pos[15:0]$376
+     2/3: $2\sigmoid_q15$func$bci_ternary_core.v:315$23.pos[15:0]$372
+     3/3: $1\sigmoid_q15$func$bci_ternary_core.v:315$23.pos[15:0]$368
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:314$proc$332'.
+     1/3: $3\sigmoid_q15$func$bci_ternary_core.v:314$22.pos[15:0]$351
+     2/3: $2\sigmoid_q15$func$bci_ternary_core.v:314$22.pos[15:0]$347
+     3/3: $1\sigmoid_q15$func$bci_ternary_core.v:314$22.pos[15:0]$343
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:302$proc$322'.
+     1/1: $1\sym_shr$func$bci_ternary_core.v:302$21.$result[31:0]$327
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:296$proc$313'.
+     1/1: $1\sym_shr$func$bci_ternary_core.v:296$20.$result[31:0]$317
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:290$proc$303'.
+     1/1: $1\sym_shr$func$bci_ternary_core.v:290$19.$result[31:0]$308
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:272$proc$295'.
+     1/1: $1\trit_term$func$bci_ternary_core.v:272$18.$result[31:0]$301
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:271$proc$287'.
+     1/1: $1\trit_term$func$bci_ternary_core.v:271$17.$result[31:0]$293
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:270$proc$279'.
+     1/1: $1\trit_term$func$bci_ternary_core.v:270$16.$result[31:0]$285
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:269$proc$271'.
+     1/1: $1\trit_term$func$bci_ternary_core.v:269$15.$result[31:0]$277
+Creating decoders for process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+     1/80: $4\clamp_q12$func$bci_ternary_core.v:481$14.$result[15:0]$159
+     2/80: $3\clamp_q12$func$bci_ternary_core.v:481$14.$result[15:0]$157
+     3/80: $11$lookahead\div_q$104[14:0]$144
+     4/80: $7$bitselwrite$pos$bci_ternary_core.v:465$13[3:0]$143
+     5/80: $10$lookahead\div_q$104[14:0]$141
+     6/80: $6$bitselwrite$pos$bci_ternary_core.v:465$13[3:0]$140
+     7/80: $7$lookahead\div_q$104[14:0]$133 [14:13]
+     8/80: $7$lookahead\div_q$104[14:0]$133 [11:0]
+     9/80: $8$lookahead\div_q$104[12:12]$135
+    10/80: $7$lookahead\div_q$104[14:0]$133 [12]
+    11/80: $9$lookahead\div_q$104[12:12]$137
+    12/80: $5$bitselwrite$pos$bci_ternary_core.v:465$13[3:0]$132
+    13/80: $4$lookahead\div_q$104[14:0]$125 [14]
+    14/80: $4$lookahead\div_q$104[14:0]$125 [12:0]
+    15/80: $5$lookahead\div_q$104[13:13]$127
+    16/80: $4$lookahead\div_q$104[14:0]$125 [13]
+    17/80: $6$lookahead\div_q$104[13:13]$129
+    18/80: $4$bitselwrite$pos$bci_ternary_core.v:465$13[3:0]$124
+    19/80: $3$lookahead\div_q$104[14:0]$121
+    20/80: $3$bitselwrite$pos$bci_ternary_core.v:465$13[3:0]$120
+    21/80: $2$lookahead\div_q$104[14:0]$118
+    22/80: $2\clamp_q12$func$bci_ternary_core.v:481$14.v[31:0]$117
+    23/80: $2\clamp_q12$func$bci_ternary_core.v:481$14.$result[15:0]$116
+    24/80: $2$bitselwrite$pos$bci_ternary_core.v:465$13[3:0]$115
+    25/80: $1$lookahead\div_q$104[14:0]$114
+    26/80: $1\clamp_q12$func$bci_ternary_core.v:481$14.v[31:0]$113
+    27/80: $1\clamp_q12$func$bci_ternary_core.v:481$14.$result[15:0]$112
+    28/80: $1$bitselwrite$pos$bci_ternary_core.v:465$13[3:0]$111
+    29/80: $0\rom_en[0:0]
+    30/80: $0\out_valid[0:0]
+    31/80: $0\h_we[0:0]
+    32/80: $0\x_we[0:0]
+    33/80: $0\ch_we[0:0]
+    34/80: $0\done[0:0]
+    35/80: $0\term1_reg[31:0]
+    36/80: $0\n_reg[16:0]
+    37/80: $0\r_reg[15:0]
+    38/80: $0\z_reg[15:0]
+    39/80: $0\ph_reg[31:0]
+    40/80: $0\px_reg[31:0]
+    41/80: $0\mv_acc[31:0]
+    42/80: $0\mul_acc[47:0]
+    43/80: $0\mul_s[31:0]
+    44/80: $0\mul_u_top[0:0]
+    45/80: $0\mul_u[15:0]
+    46/80: $0\mul_job[3:0]
+    47/80: $0\mul_cnt[3:0]
+    48/80: $0\norm_imad_r[31:0]
+    49/80: $0\norm_mf_r[31:0]
+    50/80: $0\norm_drop_r[0:0]
+    51/80: $0\norm_alive_r[0:0]
+    52/80: $0\div_den[23:0]
+    53/80: $0\div_rem[23:0]
+    54/80: $0\div_sat[0:0]
+    55/80: $0\div_sign[0:0]
+    56/80: $0\div_cnt[3:0]
+    57/80: $0\h_swap_pend[0:0]
+    58/80: $0\rom_buf[31:0]
+    59/80: $0\rom_wait[0:0]
+    60/80: $0\byte_ptr[14:0]
+    61/80: $0\gru_ph[2:0]
+    62/80: $0\blk_cnt[5:0]
+    63/80: $0\row_cnt[6:0]
+    64/80: $0\ch_cnt[7:0]
+    65/80: $0\state[3:0]
+    66/80: $0\out_data[31:0]
+    67/80: $0\out_idx[2:0]
+    68/80: $0\h_wdata[15:0]
+    69/80: $0\h_waddr[6:0]
+    70/80: $0\h_bank_sel[0:0]
+    71/80: $0\x_wdata[15:0]
+    72/80: $0\x_waddr[7:0]
+    73/80: $0\ch_zero_run_wr[15:0]
+    74/80: $0\ch_mad_fast_wr[31:0]
+    75/80: $0\ch_mad_wr[31:0]
+    76/80: $0\ch_mu_wr[31:0]
+    77/80: $0\ch_addr[7:0]
+    78/80: $0\bias_addr[8:0]
+    79/80: $0\rom_addr[12:0]
+    80/80: $0\busy[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\bci_ternary_core.\sym_shr$func$bci_ternary_core.v:323$12.$result' from process `\bci_ternary_core.$bci_ternary_core.v:323$proc$431'.
+No latch inferred for signal `\bci_ternary_core.\sym_shr$func$bci_ternary_core.v:322$11.$result' from process `\bci_ternary_core.$bci_ternary_core.v:322$proc$422'.
+No latch inferred for signal `\bci_ternary_core.\tanh_q15$func$bci_ternary_core.v:316$10.$result' from process `\bci_ternary_core.$bci_ternary_core.v:316$proc$382'.
+No latch inferred for signal `\bci_ternary_core.\sigmoid_q15$func$bci_ternary_core.v:315$9.$result' from process `\bci_ternary_core.$bci_ternary_core.v:315$proc$357'.
+No latch inferred for signal `\bci_ternary_core.\sigmoid_q15$func$bci_ternary_core.v:314$8.$result' from process `\bci_ternary_core.$bci_ternary_core.v:314$proc$332'.
+No latch inferred for signal `\bci_ternary_core.\sym_shr$func$bci_ternary_core.v:302$7.$result' from process `\bci_ternary_core.$bci_ternary_core.v:302$proc$322'.
+No latch inferred for signal `\bci_ternary_core.\sym_shr$func$bci_ternary_core.v:296$6.$result' from process `\bci_ternary_core.$bci_ternary_core.v:296$proc$313'.
+No latch inferred for signal `\bci_ternary_core.\sym_shr$func$bci_ternary_core.v:290$5.$result' from process `\bci_ternary_core.$bci_ternary_core.v:290$proc$303'.
+No latch inferred for signal `\bci_ternary_core.\trit_term$func$bci_ternary_core.v:272$4.$result' from process `\bci_ternary_core.$bci_ternary_core.v:272$proc$295'.
+No latch inferred for signal `\bci_ternary_core.\trit_term$func$bci_ternary_core.v:271$3.$result' from process `\bci_ternary_core.$bci_ternary_core.v:271$proc$287'.
+No latch inferred for signal `\bci_ternary_core.\trit_term$func$bci_ternary_core.v:270$2.$result' from process `\bci_ternary_core.$bci_ternary_core.v:270$proc$279'.
+No latch inferred for signal `\bci_ternary_core.\trit_term$func$bci_ternary_core.v:269$1.$result' from process `\bci_ternary_core.$bci_ternary_core.v:269$proc$271'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\bci_ternary_core.\busy' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2169' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\done' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2174' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\rom_en' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2179' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\rom_addr' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2184' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\bias_addr' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2189' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\ch_addr' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2194' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\ch_we' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2199' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\ch_mu_wr' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2204' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\ch_mad_wr' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2209' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\ch_mad_fast_wr' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2214' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\ch_zero_run_wr' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2219' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\x_we' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2224' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\x_waddr' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2229' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\x_wdata' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2234' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\h_bank_sel' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2239' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\h_we' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2244' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\h_waddr' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2249' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\h_wdata' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2254' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\out_valid' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2259' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\out_idx' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2264' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\out_data' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2269' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\state' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2274' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\ch_cnt' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2279' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\row_cnt' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2284' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\blk_cnt' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2289' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\gru_ph' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2294' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\byte_ptr' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2299' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\rom_wait' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2304' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\rom_buf' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2309' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\h_swap_pend' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2314' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\div_cnt' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2319' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\div_sign' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2324' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\div_sat' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2329' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\div_q' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2334' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\div_rem' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2339' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\div_den' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2344' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\norm_alive_r' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2349' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\norm_drop_r' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2354' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\norm_mf_r' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2359' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\norm_imad_r' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2364' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\mul_cnt' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2369' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\mul_job' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2374' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\mul_u' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2379' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\mul_u_top' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2384' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\mul_s' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2389' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\mul_acc' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2394' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\mv_acc' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2399' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\px_reg' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2404' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\ph_reg' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2409' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\z_reg' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2414' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\r_reg' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2419' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\n_reg' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2424' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\term1_reg' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2429' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.$bitselwrite$pos$bci_ternary_core.v:465$13' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2434' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\clamp_q12$func$bci_ternary_core.v:481$14.$result' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2439' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.\clamp_q12$func$bci_ternary_core.v:481$14.v' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2444' with positive edge clock and positive level reset.
+Creating register for signal `\bci_ternary_core.$lookahead\div_q$104' using process `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+  created $adff cell `$procdff$2449' with positive edge clock and positive level reset.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\bci_ternary_core.$bci_ternary_core.v:323$proc$431'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:323$proc$431'.
+Found and cleaned up 1 empty switch in `\bci_ternary_core.$bci_ternary_core.v:322$proc$422'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:322$proc$422'.
+Found and cleaned up 7 empty switches in `\bci_ternary_core.$bci_ternary_core.v:316$proc$382'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:316$proc$382'.
+Found and cleaned up 3 empty switches in `\bci_ternary_core.$bci_ternary_core.v:315$proc$357'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:315$proc$357'.
+Found and cleaned up 3 empty switches in `\bci_ternary_core.$bci_ternary_core.v:314$proc$332'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:314$proc$332'.
+Found and cleaned up 1 empty switch in `\bci_ternary_core.$bci_ternary_core.v:302$proc$322'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:302$proc$322'.
+Found and cleaned up 1 empty switch in `\bci_ternary_core.$bci_ternary_core.v:296$proc$313'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:296$proc$313'.
+Found and cleaned up 1 empty switch in `\bci_ternary_core.$bci_ternary_core.v:290$proc$303'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:290$proc$303'.
+Found and cleaned up 1 empty switch in `\bci_ternary_core.$bci_ternary_core.v:272$proc$295'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:272$proc$295'.
+Found and cleaned up 1 empty switch in `\bci_ternary_core.$bci_ternary_core.v:271$proc$287'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:271$proc$287'.
+Found and cleaned up 1 empty switch in `\bci_ternary_core.$bci_ternary_core.v:270$proc$279'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:270$proc$279'.
+Found and cleaned up 1 empty switch in `\bci_ternary_core.$bci_ternary_core.v:269$proc$271'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:269$proc$271'.
+Found and cleaned up 33 empty switches in `\bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+Removing empty process `bci_ternary_core.$bci_ternary_core.v:329$proc$105'.
+Cleaned up 55 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+<suppressed ~218 debug messages>
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+<suppressed ~2 debug messages>
+
+2.4. Executing CHECK pass (checking for obvious problems).
+Checking module bci_ternary_core...
+Found and reported 0 problems.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 113 unused cells and 686 unused wires.
+<suppressed ~118 debug messages>
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 858 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 600 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 593 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 589 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+<suppressed ~807 debug messages>
+Removed a total of 269 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bci_ternary_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$1654: \rom_wait -> 1'0
+      Replacing known input bits on port A of cell $procmux$1651: \rom_wait -> 1'0
+      Replacing known input bits on port B of cell $procmux$1684: \rom_wait -> 1'0
+      Replacing known input bits on port A of cell $procmux$1681: \rom_wait -> 1'0
+      Replacing known input bits on port A of cell $procmux$1614: \h_swap_pend -> 1'0
+      Replacing known input bits on port A of cell $bci_ternary_core.v:307$ternary$85: { \dcur_c [31] \dcur_c [31] \dcur_c [31] \dcur_c [31] \dcur_c [31] \dcur_c [31] \dcur_c [31] \dcur_c [31] \dcur_c [31:8] } -> { 9'000000000 \dcur_c [30:8] }
+      Replacing known input bits on port A of cell $procmux$525: { 6'000000 $0\sym_shr$func$bci_ternary_core.v:290$19.v[31:0]$306 [31:6] } -> { 7'0000000 $0\sym_shr$func$bci_ternary_core.v:290$19.v[31:0]$306 [30:6] }
+      Replacing known input bits on port A of cell $procmux$522: { 11'00000000000 \d_clamp [31:11] } -> { 12'000000000000 \d_clamp [30:11] }
+      Replacing known input bits on port A of cell $procmux$519: { 11'00000000000 $0\sym_shr$func$bci_ternary_core.v:302$21.v[31:0]$325 [31:11] } -> { 12'000000000000 $0\sym_shr$func$bci_ternary_core.v:302$21.v[31:0]$325 [30:11] }
+      Replacing known input bits on port A of cell $bci_ternary_core.v:121$ternary$401: { $0\sigmoid_q15$func$bci_ternary_core.v:143$25.x_q12[31:0]$390 [31:1] 1'0 } -> { 1'0 $0\sigmoid_q15$func$bci_ternary_core.v:143$25.x_q12[31:0]$390 [30:1] 1'0 }
+      Replacing known input bits on port A of cell $bci_ternary_core.v:121$ternary$366: $0\sigmoid_q15$func$bci_ternary_core.v:315$23.x_q12[31:0]$360 -> { 1'0 $0\sigmoid_q15$func$bci_ternary_core.v:315$23.x_q12[31:0]$360 [30:0] }
+      Replacing known input bits on port A of cell $bci_ternary_core.v:121$ternary$341: $0\sigmoid_q15$func$bci_ternary_core.v:314$22.x_q12[31:0]$335 -> { 1'0 $0\sigmoid_q15$func$bci_ternary_core.v:314$22.x_q12[31:0]$335 [30:0] }
+      Replacing known input bits on port A of cell $procmux$444: { 3'000 \q_signed_raw [31:3] } -> { 4'0000 \q_signed_raw [30:3] }
+      Replacing known input bits on port A of cell $procmux$441: { 2'00 \q_signed_raw [31:2] } -> { 3'000 \q_signed_raw [30:2] }
+      Replacing known input bits on port A of cell $bci_ternary_core.v:299$ternary$75: \dcur_c -> { 1'0 \dcur_c [30:0] }
+      Replacing known input bits on port A of cell $bci_ternary_core.v:289$ternary$60: \d0_c -> { 1'0 \d0_c [30:0] }
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$941.
+    dead port 2/2 on $mux $procmux$908.
+    dead port 1/2 on $mux $procmux$906.
+    dead port 2/2 on $mux $procmux$903.
+    dead port 1/2 on $mux $procmux$901.
+    dead port 2/2 on $mux $procmux$884.
+    dead port 1/2 on $mux $procmux$882.
+    dead port 2/2 on $mux $procmux$866.
+    dead port 1/2 on $mux $procmux$864.
+    dead port 2/2 on $mux $procmux$861.
+    dead port 2/2 on $mux $procmux$845.
+    dead port 1/2 on $mux $procmux$843.
+    dead port 2/2 on $mux $procmux$827.
+    dead port 1/2 on $mux $procmux$825.
+    dead port 2/2 on $mux $procmux$788.
+    dead port 1/2 on $mux $procmux$786.
+    dead port 1/2 on $mux $procmux$783.
+    dead port 2/2 on $mux $procmux$780.
+    dead port 1/2 on $mux $procmux$778.
+    dead port 2/2 on $mux $procmux$761.
+    dead port 1/2 on $mux $procmux$759.
+    dead port 1/2 on $mux $procmux$756.
+    dead port 2/2 on $mux $procmux$740.
+    dead port 1/2 on $mux $procmux$738.
+    dead port 1/2 on $mux $procmux$735.
+    dead port 2/2 on $mux $procmux$732.
+    dead port 2/2 on $mux $procmux$716.
+    dead port 1/2 on $mux $procmux$714.
+    dead port 1/2 on $mux $procmux$711.
+    dead port 2/2 on $mux $procmux$695.
+    dead port 1/2 on $mux $procmux$693.
+    dead port 1/2 on $mux $procmux$690.
+    dead port 2/2 on $mux $procmux$650.
+    dead port 1/2 on $mux $procmux$648.
+    dead port 1/2 on $mux $procmux$645.
+    dead port 1/2 on $mux $procmux$642.
+    dead port 2/2 on $mux $procmux$599.
+    dead port 1/2 on $mux $procmux$597.
+    dead port 1/2 on $mux $procmux$594.
+    dead port 1/2 on $mux $procmux$591.
+    dead port 1/2 on $mux $procmux$588.
+    dead port 2/2 on $mux $procmux$572.
+    dead port 2/2 on $mux $procmux$558.
+    dead port 1/2 on $mux $procmux$556.
+    dead port 1/2 on $mux $procmux$513.
+    dead port 1/2 on $mux $procmux$507.
+    dead port 1/2 on $mux $procmux$504.
+    dead port 1/2 on $mux $procmux$495.
+    dead port 1/2 on $mux $procmux$489.
+    dead port 1/2 on $mux $procmux$486.
+    dead port 1/2 on $mux $procmux$477.
+    dead port 1/2 on $mux $procmux$468.
+    dead port 1/2 on $mux $procmux$462.
+    dead port 1/2 on $mux $procmux$459.
+    dead port 1/2 on $mux $procmux$450.
+Removed 55 multiplexer ports.
+<suppressed ~505 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bci_ternary_core.
+    New ctrl vector for $pmux cell $procmux$1215: $auto$opt_reduce.cc:137:opt_pmux$2451
+    New ctrl vector for $pmux cell $procmux$1205: $auto$opt_reduce.cc:137:opt_pmux$2453
+    New ctrl vector for $pmux cell $procmux$1182: $auto$opt_reduce.cc:137:opt_pmux$2455
+    New ctrl vector for $pmux cell $procmux$1674: $auto$opt_reduce.cc:137:opt_pmux$2457
+    New ctrl vector for $pmux cell $procmux$1161: { $procmux$1907_CMP $auto$opt_reduce.cc:137:opt_pmux$2459 }
+    New ctrl vector for $pmux cell $procmux$1664: $auto$opt_reduce.cc:137:opt_pmux$2461
+    New ctrl vector for $pmux cell $procmux$1122: $auto$opt_reduce.cc:137:opt_pmux$2463
+    New ctrl vector for $pmux cell $procmux$1035: $auto$opt_reduce.cc:137:opt_pmux$2465
+    New ctrl vector for $pmux cell $procmux$1025: $auto$opt_reduce.cc:137:opt_pmux$2467
+    New ctrl vector for $pmux cell $procmux$1345: $auto$opt_reduce.cc:137:opt_pmux$2469
+    New ctrl vector for $pmux cell $procmux$1904: { $procmux$1905_CMP $auto$opt_reduce.cc:137:opt_pmux$2475 $auto$opt_reduce.cc:137:opt_pmux$2473 $auto$opt_reduce.cc:137:opt_pmux$2471 }
+    New ctrl vector for $pmux cell $procmux$1279: $auto$opt_reduce.cc:137:opt_pmux$2477
+    New ctrl vector for $pmux cell $procmux$1898: $auto$opt_reduce.cc:137:opt_pmux$2479
+    New ctrl vector for $pmux cell $procmux$1253: $auto$opt_reduce.cc:137:opt_pmux$2481
+    New ctrl vector for $pmux cell $procmux$1246: $auto$opt_reduce.cc:137:opt_pmux$2483
+    New ctrl vector for $pmux cell $procmux$2090: { $auto$opt_reduce.cc:137:opt_pmux$2485 $procmux$1899_CMP $procmux$1900_CMP }
+    New ctrl vector for $pmux cell $procmux$1819: $auto$opt_reduce.cc:137:opt_pmux$2487
+    New ctrl vector for $pmux cell $procmux$1435: $auto$opt_reduce.cc:137:opt_pmux$2489
+    New ctrl vector for $pmux cell $procmux$1809: $auto$opt_reduce.cc:137:opt_pmux$2491
+    New ctrl vector for $pmux cell $procmux$1428: $auto$opt_reduce.cc:137:opt_pmux$2493
+    New ctrl vector for $pmux cell $procmux$1385: $auto$opt_reduce.cc:137:opt_pmux$2495
+  Optimizing cells in module \bci_ternary_core.
+Performed a total of 22 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 556 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 531 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 522 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 518 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 517 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 516 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 515 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 514 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 513 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+<suppressed ~129 debug messages>
+Removed a total of 43 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 0 unused cells and 369 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bci_ternary_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~411 debug messages>
+
+2.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bci_ternary_core.
+    New ctrl vector for $pmux cell $procmux$1636: $auto$opt_reduce.cc:137:opt_pmux$2497
+    New ctrl vector for $pmux cell $procmux$1195: { $procmux$1011_CMP $auto$opt_reduce.cc:137:opt_pmux$2499 $procmux$1023_CMP $procmux$1028_CMP $procmux$1041_CMP $procmux$1054_CMP $procmux$1060_CMP }
+  Optimizing cells in module \bci_ternary_core.
+Performed a total of 2 changes.
+
+2.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 515 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 514 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bci_ternary_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~403 debug messages>
+
+2.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bci_ternary_core.
+Performed a total of 0 changes.
+
+2.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 514 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Removed a total of 0 cells.
+
+2.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+
+2.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.6.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 514 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Removed a total of 0 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bci_ternary_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~403 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bci_ternary_core.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 514 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$2249 ($adff) from module bci_ternary_core (D = \row_cnt, Q = \h_waddr).
+Adding EN signal on $procdff$2419 ($adff) from module bci_ternary_core (D = \sigmoid_q15$func$bci_ternary_core.v:314$8.$result, Q = \r_reg).
+Adding EN signal on $procdff$2264 ($adff) from module bci_ternary_core (D = \row_cnt [2:0], Q = \out_idx).
+Adding EN signal on $procdff$2414 ($adff) from module bci_ternary_core (D = \sigmoid_q15$func$bci_ternary_core.v:314$8.$result, Q = \z_reg).
+Adding EN signal on $procdff$2409 ($adff) from module bci_ternary_core (D = $procmux$1161_Y, Q = \ph_reg).
+Adding EN signal on $procdff$2314 ($adff) from module bci_ternary_core (D = $0\h_swap_pend[0:0], Q = \h_swap_pend).
+Adding EN signal on $procdff$2404 ($adff) from module bci_ternary_core (D = \mul_next [41:10], Q = \px_reg).
+Adding EN signal on $procdff$2269 ($adff) from module bci_ternary_core (D = $bci_ternary_core.v:720$add$261_Y, Q = \out_data).
+Adding EN signal on $procdff$2399 ($adff) from module bci_ternary_core (D = $0\mv_acc[31:0], Q = \mv_acc).
+Adding EN signal on $procdff$2394 ($adff) from module bci_ternary_core (D = $0\mul_acc[47:0], Q = \mul_acc).
+Adding EN signal on $procdff$2299 ($adff) from module bci_ternary_core (D = $0\byte_ptr[14:0], Q = \byte_ptr).
+Adding EN signal on $procdff$2389 ($adff) from module bci_ternary_core (D = $0\mul_s[31:0], Q = \mul_s).
+Adding EN signal on $procdff$2274 ($adff) from module bci_ternary_core (D = $0\state[3:0], Q = \state).
+Adding EN signal on $procdff$2379 ($adff) from module bci_ternary_core (D = $0\mul_u[15:0], Q = \mul_u).
+Adding EN signal on $procdff$2374 ($adff) from module bci_ternary_core (D = $0\mul_job[3:0], Q = \mul_job).
+Adding EN signal on $procdff$2319 ($adff) from module bci_ternary_core (D = $0\div_cnt[3:0], Q = \div_cnt).
+Adding EN signal on $procdff$2279 ($adff) from module bci_ternary_core (D = $0\ch_cnt[7:0], Q = \ch_cnt).
+Adding EN signal on $procdff$2369 ($adff) from module bci_ternary_core (D = $0\mul_cnt[3:0], Q = \mul_cnt).
+Adding EN signal on $procdff$2364 ($adff) from module bci_ternary_core (D = \ch_init_mad_rd, Q = \norm_imad_r).
+Adding EN signal on $procdff$2309 ($adff) from module bci_ternary_core (D = \active_word, Q = \rom_buf).
+Adding EN signal on $procdff$2254 ($adff) from module bci_ternary_core (D = $bci_ternary_core.v:651$add$224_Y [30:15], Q = \h_wdata).
+Adding EN signal on $procdff$2304 ($adff) from module bci_ternary_core (D = $0\rom_wait[0:0], Q = \rom_wait).
+Adding EN signal on $procdff$2359 ($adff) from module bci_ternary_core (D = \mf_next, Q = \norm_mf_r).
+Adding EN signal on $procdff$2284 ($adff) from module bci_ternary_core (D = $0\row_cnt[6:0], Q = \row_cnt).
+Adding EN signal on $procdff$2354 ($adff) from module bci_ternary_core (D = \dropped_c, Q = \norm_drop_r).
+Adding EN signal on $procdff$2349 ($adff) from module bci_ternary_core (D = \ch_alive0_rd, Q = \norm_alive_r).
+Adding EN signal on $procdff$2424 ($adff) from module bci_ternary_core (D = \tanh_q15$func$bci_ternary_core.v:316$10.$result, Q = \n_reg).
+Adding EN signal on $procdff$2429 ($adff) from module bci_ternary_core (D = \mul_next [31:0], Q = \term1_reg).
+Adding EN signal on $procdff$2239 ($adff) from module bci_ternary_core (D = $bci_ternary_core.v:680$not$247_Y, Q = \h_bank_sel).
+Adding EN signal on $procdff$2324 ($adff) from module bci_ternary_core (D = \dcur_c [31], Q = \div_sign).
+Adding EN signal on $procdff$2234 ($adff) from module bci_ternary_core (D = $3\clamp_q12$func$bci_ternary_core.v:481$14.$result[15:0]$157, Q = \x_wdata).
+Adding EN signal on $procdff$2229 ($adff) from module bci_ternary_core (D = \ch_cnt, Q = \x_waddr).
+Adding EN signal on $procdff$2294 ($adff) from module bci_ternary_core (D = $0\gru_ph[2:0], Q = \gru_ph).
+Adding EN signal on $procdff$2329 ($adff) from module bci_ternary_core (D = $0\div_sat[0:0], Q = \div_sat).
+Adding EN signal on $procdff$2189 ($adff) from module bci_ternary_core (D = $0\bias_addr[8:0], Q = \bias_addr).
+Adding EN signal on $procdff$2184 ($adff) from module bci_ternary_core (D = $0\rom_addr[12:0], Q = \rom_addr).
+Adding EN signal on $procdff$2289 ($adff) from module bci_ternary_core (D = $0\blk_cnt[5:0], Q = \blk_cnt).
+Adding EN signal on $procdff$2344 ($adff) from module bci_ternary_core (D = \den8_c, Q = \div_den).
+Adding EN signal on $procdff$2219 ($adff) from module bci_ternary_core (D = \zrun_next, Q = \ch_zero_run_wr).
+Adding EN signal on $procdff$2214 ($adff) from module bci_ternary_core (D = \mf_next, Q = \ch_mad_fast_wr).
+Adding EN signal on $procdff$2169 ($adff) from module bci_ternary_core (D = $0\busy[0:0], Q = \busy).
+Adding EN signal on $procdff$2209 ($adff) from module bci_ternary_core (D = \mad_next, Q = \ch_mad_wr).
+Adding EN signal on $procdff$2334 ($adff) from module bci_ternary_core (D = $0$lookahead\div_q$104[14:0]$109 [13], Q = \div_q [13]).
+Adding EN signal on $procdff$2334 ($adff) from module bci_ternary_core (D = $0$lookahead\div_q$104[14:0]$109 [12], Q = \div_q [12]).
+Adding EN signal on $procdff$2334 ($adff) from module bci_ternary_core (D = { $0$lookahead\div_q$104[14:0]$109 [14] $0$lookahead\div_q$104[14:0]$109 [11:0] }, Q = { \div_q [14] \div_q [11:0] }).
+Adding EN signal on $procdff$2204 ($adff) from module bci_ternary_core (D = \mu_next, Q = \ch_mu_wr).
+Adding EN signal on $procdff$2194 ($adff) from module bci_ternary_core (D = $0\ch_addr[7:0], Q = \ch_addr).
+Adding EN signal on $procdff$2339 ($adff) from module bci_ternary_core (D = $0\div_rem[23:0], Q = \div_rem).
+
+2.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 35 unused cells and 35 unused wires.
+<suppressed ~36 debug messages>
+
+2.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+<suppressed ~24 debug messages>
+
+2.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bci_ternary_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~341 debug messages>
+
+2.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bci_ternary_core.
+Performed a total of 0 changes.
+
+2.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 677 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 570 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 567 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+<suppressed ~330 debug messages>
+Removed a total of 110 cells.
+
+2.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 0 unused cells and 109 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bci_ternary_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~343 debug messages>
+
+2.7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bci_ternary_core.
+Performed a total of 0 changes.
+
+2.7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 567 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Removed a total of 0 cells.
+
+2.7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+
+2.7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.7.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell bci_ternary_core.$bci_ternary_core.v:257$eq$31 ($eq).
+Removed top 16 bits (of 48) from port A of cell bci_ternary_core.$bci_ternary_core.v:276$sshl$48 ($sshl).
+Removed top 15 bits (of 16) from port B of cell bci_ternary_core.$bci_ternary_core.v:285$add$53 ($add).
+Removed top 9 bits (of 16) from port B of cell bci_ternary_core.$bci_ternary_core.v:287$gt$56 ($gt).
+Removed top 7 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:288$sub$58 ($sub).
+Removed top 7 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:292$sub$62 ($sub).
+Removed top 7 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:298$sub$73 ($sub).
+Removed top 19 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:304$lt$80 ($lt).
+Removed top 8 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:307$neg$84 ($neg).
+Removed top 8 bits (of 32) from mux cell bci_ternary_core.$bci_ternary_core.v:307$ternary$85 ($mux).
+Removed top 8 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:309$lt$87 ($lt).
+Removed top 26 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:309$lt$87 ($lt).
+Removed top 17 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:320$neg$94 ($neg).
+Removed top 2 bits (of 26) from port A of cell bci_ternary_core.$bci_ternary_core.v:442$ge$122 ($ge).
+Removed top 3 bits (of 4) from port B of cell bci_ternary_core.$bci_ternary_core.v:446$eq$123 ($eq).
+Removed top 1 bits (of 25) from port A of cell bci_ternary_core.$bci_ternary_core.v:448$ge$128 ($ge).
+Removed top 2 bits (of 4) from port B of cell bci_ternary_core.$bci_ternary_core.v:454$eq$131 ($eq).
+Removed top 1 bits (of 25) from port B of cell bci_ternary_core.$bci_ternary_core.v:464$ge$142 ($ge).
+Converting cell bci_ternary_core.$bci_ternary_core.v:465$neg$150 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell bci_ternary_core.$bci_ternary_core.v:465$neg$150 ($neg).
+Removed top 3 bits (of 4) from port B of cell bci_ternary_core.$bci_ternary_core.v:474$add$155 ($add).
+Removed top 16 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:110$gt$156 ($gt).
+Removed top 17 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:111$lt$158 ($lt).
+Removed top 7 bits (of 8) from port B of cell bci_ternary_core.$bci_ternary_core.v:494$add$162 ($add).
+Removed top 1 bits (of 9) from port A of cell bci_ternary_core.$bci_ternary_core.v:516$add$173 ($add).
+Removed top 2 bits (of 9) from port B of cell bci_ternary_core.$bci_ternary_core.v:516$add$173 ($add).
+Removed top 2 bits (of 9) from port B of cell bci_ternary_core.$bci_ternary_core.v:518$add$174 ($add).
+Removed top 3 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:544$add$184 ($add).
+Removed top 3 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:559$add$189 ($add).
+Converting cell bci_ternary_core.$bci_ternary_core.v:574$add$194 ($add) from unsigned to signed.
+Removed top 1 bits (of 15) from port A of cell bci_ternary_core.$bci_ternary_core.v:574$add$194 ($add).
+Removed top 2 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:574$add$194 ($add).
+Removed top 2 bits (of 15) from port A of cell bci_ternary_core.$bci_ternary_core.v:620$add$204 ($add).
+Removed top 3 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:620$add$204 ($add).
+Removed top 1 bits (of 15) from port Y of cell bci_ternary_core.$bci_ternary_core.v:620$add$204 ($add).
+Removed top 1 bits (of 15) from port A of cell bci_ternary_core.$bci_ternary_core.v:620$add$206 ($add).
+Removed top 5 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:620$add$206 ($add).
+Removed top 6 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:620$add$208 ($add).
+Removed top 1 bits (of 15) from port A of cell bci_ternary_core.$bci_ternary_core.v:631$add$217 ($add).
+Removed top 3 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:631$add$217 ($add).
+Removed top 5 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:631$add$219 ($add).
+Removed top 6 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:631$add$221 ($add).
+Removed top 1 bits (of 32) from port Y of cell bci_ternary_core.$bci_ternary_core.v:651$add$224 ($add).
+Removed top 1 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:651$add$224 ($add).
+Removed top 1 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:651$add$224 ($add).
+Removed top 2 bits (of 3) from port B of cell bci_ternary_core.$auto$simple.cc:214:make_patterns_logic$2670 ($ne).
+Removed top 3 bits (of 15) from port A of cell bci_ternary_core.$bci_ternary_core.v:671$add$242 ($add).
+Removed top 5 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:671$add$242 ($add).
+Removed top 2 bits (of 15) from port Y of cell bci_ternary_core.$bci_ternary_core.v:671$add$242 ($add).
+Removed top 2 bits (of 15) from port A of cell bci_ternary_core.$bci_ternary_core.v:671$add$245 ($add).
+Removed top 6 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:671$add$245 ($add).
+Removed top 1 bits (of 15) from port Y of cell bci_ternary_core.$bci_ternary_core.v:671$add$245 ($add).
+Removed top 1 bits (of 6) from port B of cell bci_ternary_core.$bci_ternary_core.v:688$eq$250 ($eq).
+Converting cell bci_ternary_core.$bci_ternary_core.v:695$add$253 ($add) from unsigned to signed.
+Removed top 1 bits (of 9) from port A of cell bci_ternary_core.$bci_ternary_core.v:695$add$253 ($add).
+Removed top 5 bits (of 9) from port B of cell bci_ternary_core.$bci_ternary_core.v:695$add$253 ($add).
+Removed top 5 bits (of 6) from port B of cell bci_ternary_core.$bci_ternary_core.v:698$add$254 ($add).
+Removed top 14 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:702$add$257 ($add).
+Removed top 3 bits (of 4) from port B of cell bci_ternary_core.$bci_ternary_core.v:714$add$260 ($add).
+Removed top 4 bits (of 7) from port B of cell bci_ternary_core.$bci_ternary_core.v:721$eq$262 ($eq).
+Removed top 6 bits (of 7) from port B of cell bci_ternary_core.$bci_ternary_core.v:729$add$267 ($add).
+Converting cell bci_ternary_core.$bci_ternary_core.v:729$add$269 ($add) from unsigned to signed.
+Removed top 2 bits (of 15) from port A of cell bci_ternary_core.$bci_ternary_core.v:729$add$269 ($add).
+Removed top 2 bits (of 15) from port B of cell bci_ternary_core.$bci_ternary_core.v:729$add$269 ($add).
+Removed top 1 bits (of 15) from port Y of cell bci_ternary_core.$bci_ternary_core.v:729$add$269 ($add).
+Removed top 16 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:159$neg$278 ($neg).
+Removed top 16 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:159$neg$286 ($neg).
+Removed top 16 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:159$neg$294 ($neg).
+Removed top 16 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:159$neg$302 ($neg).
+Removed top 1 bits (of 32) from FF cell bci_ternary_core.$auto$ff.cc:337:slice$2753 ($adffe).
+Removed top 5 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:101$neg$311 ($neg).
+Converting cell bci_ternary_core.$bci_ternary_core.v:101$neg$311 ($neg) from signed to unsigned.
+Removed top 1 bits (of 27) from port A of cell bci_ternary_core.$bci_ternary_core.v:101$neg$311 ($neg).
+Removed top 10 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:101$neg$320 ($neg).
+Converting cell bci_ternary_core.$bci_ternary_core.v:101$neg$320 ($neg) from signed to unsigned.
+Removed top 1 bits (of 22) from port A of cell bci_ternary_core.$bci_ternary_core.v:101$neg$320 ($neg).
+Removed top 10 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:101$neg$330 ($neg).
+Converting cell bci_ternary_core.$bci_ternary_core.v:101$neg$330 ($neg) from signed to unsigned.
+Removed top 1 bits (of 22) from port A of cell bci_ternary_core.$bci_ternary_core.v:101$neg$330 ($neg).
+Removed top 1 bits (of 2) from port B of cell bci_ternary_core.$auto$simple.cc:214:make_patterns_logic$2798 ($ne).
+Removed top 18 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:122$lt$367 ($lt).
+Removed top 1 bits (of 16) from port A of cell bci_ternary_core.$bci_ternary_core.v:123$add$370 ($add).
+Removed top 17 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:124$lt$371 ($lt).
+Removed top 3 bits (of 16) from port B of cell bci_ternary_core.$bci_ternary_core.v:125$sub$373 ($sub).
+Removed top 1 bits (of 16) from port A of cell bci_ternary_core.$bci_ternary_core.v:125$add$374 ($add).
+Removed top 16 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:126$lt$375 ($lt).
+Removed top 2 bits (of 16) from port B of cell bci_ternary_core.$bci_ternary_core.v:127$sub$377 ($sub).
+Removed top 1 bits (of 16) from port A of cell bci_ternary_core.$bci_ternary_core.v:127$add$379 ($add).
+Removed top 2 bits (of 16) from port B of cell bci_ternary_core.$bci_ternary_core.v:127$add$379 ($add).
+Removed top 16 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:140$gt$395 ($gt).
+Removed top 16 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:141$lt$397 ($lt).
+Removed top 18 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:122$lt$402 ($lt).
+Removed top 1 bits (of 16) from port A of cell bci_ternary_core.$bci_ternary_core.v:123$add$405 ($add).
+Removed top 17 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:124$lt$406 ($lt).
+Removed top 3 bits (of 16) from port B of cell bci_ternary_core.$bci_ternary_core.v:125$sub$408 ($sub).
+Removed top 1 bits (of 16) from port A of cell bci_ternary_core.$bci_ternary_core.v:125$add$409 ($add).
+Removed top 16 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:126$lt$410 ($lt).
+Removed top 2 bits (of 16) from port B of cell bci_ternary_core.$bci_ternary_core.v:127$sub$412 ($sub).
+Removed top 1 bits (of 16) from port A of cell bci_ternary_core.$bci_ternary_core.v:127$add$414 ($add).
+Removed top 2 bits (of 16) from port B of cell bci_ternary_core.$bci_ternary_core.v:127$add$414 ($add).
+Removed top 15 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:144$sub$417 ($sub).
+Removed top 16 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:144$sub$417 ($sub).
+Removed top 14 bits (of 32) from port Y of cell bci_ternary_core.$bci_ternary_core.v:144$sub$417 ($sub).
+Removed top 14 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:145$lt$418 ($lt).
+Removed top 16 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:145$lt$418 ($lt).
+Removed top 14 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:146$gt$420 ($gt).
+Removed top 16 bits (of 32) from port B of cell bci_ternary_core.$bci_ternary_core.v:146$gt$420 ($gt).
+Removed top 2 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:101$neg$429 ($neg).
+Converting cell bci_ternary_core.$bci_ternary_core.v:101$neg$429 ($neg) from signed to unsigned.
+Removed top 1 bits (of 30) from port A of cell bci_ternary_core.$bci_ternary_core.v:101$neg$429 ($neg).
+Removed top 1 bits (of 32) from port A of cell bci_ternary_core.$bci_ternary_core.v:101$neg$438 ($neg).
+Converting cell bci_ternary_core.$bci_ternary_core.v:101$neg$438 ($neg) from signed to unsigned.
+Removed top 1 bits (of 31) from port A of cell bci_ternary_core.$bci_ternary_core.v:101$neg$438 ($neg).
+Removed top 1 bits (of 32) from mux cell bci_ternary_core.$procmux$480 ($mux).
+Removed top 1 bits (of 2) from port B of cell bci_ternary_core.$procmux$530_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell bci_ternary_core.$procmux$534_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell bci_ternary_core.$procmux$538_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell bci_ternary_core.$procmux$542_CMP0 ($eq).
+Removed top 5 bits (of 16) from mux cell bci_ternary_core.$procmux$1360 ($pmux).
+Removed top 1 bits (of 4) from mux cell bci_ternary_core.$procmux$1400 ($pmux).
+Removed top 1 bits (of 3) from port B of cell bci_ternary_core.$procmux$1403_CMP0 ($eq).
+Removed top 1 bits (of 4) from mux cell bci_ternary_core.$procmux$1878 ($mux).
+Removed top 1 bits (of 3) from port B of cell bci_ternary_core.$procmux$1899_CMP0 ($eq).
+Removed top 2 bits (of 4) from mux cell bci_ternary_core.$procmux$1898 ($mux).
+Removed top 2 bits (of 3) from port B of cell bci_ternary_core.$procmux$1900_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell bci_ternary_core.$procmux$1901_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell bci_ternary_core.$procmux$1906_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell bci_ternary_core.$procmux$1907_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell bci_ternary_core.$procmux$1908_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell bci_ternary_core.$procmux$1909_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell bci_ternary_core.$procmux$1910_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell bci_ternary_core.$procmux$1911_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell bci_ternary_core.$procmux$1912_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell bci_ternary_core.$procmux$1916_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell bci_ternary_core.$procmux$1923_CMP0 ($eq).
+Removed top 1 bits (of 4) from mux cell bci_ternary_core.$procmux$1925 ($mux).
+Removed top 2 bits (of 4) from port B of cell bci_ternary_core.$procmux$1940_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell bci_ternary_core.$procmux$1941_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell bci_ternary_core.$procmux$1942_CMP0 ($eq).
+Removed top 1 bits (of 4) from mux cell bci_ternary_core.$procmux$1944 ($mux).
+Removed top 1 bits (of 4) from port B of cell bci_ternary_core.$procmux$1992_CMP0 ($eq).
+Removed top 8 bits (of 32) from port Y of cell bci_ternary_core.$bci_ternary_core.v:307$neg$84 ($neg).
+Removed top 1 bits (of 32) from mux cell bci_ternary_core.$procmux$474 ($mux).
+Removed top 1 bits (of 4) from wire bci_ternary_core.$procmux$1925_Y.
+Removed top 2 bits (of 16) from wire bci_ternary_core.$bci_ternary_core.v:127$shr$353_Y.
+Removed top 1 bits (of 4) from wire bci_ternary_core.$procmux$1944_Y.
+Removed top 1 bits (of 4) from wire bci_ternary_core.$procmux$1400_Y.
+Removed top 1 bits (of 4) from wire bci_ternary_core.$procmux$1878_Y.
+Removed top 2 bits (of 4) from wire bci_ternary_core.$procmux$1898_Y.
+Removed top 1 bits (of 15) from wire bci_ternary_core.$bci_ternary_core.v:669$add$236_Y.
+Removed top 2 bits (of 15) from wire bci_ternary_core.$bci_ternary_core.v:669$add$233_Y.
+Removed top 1 bits (of 32) from wire bci_ternary_core.$bci_ternary_core.v:651$add$224_Y.
+Removed top 1 bits (of 15) from wire bci_ternary_core.$bci_ternary_core.v:618$add$198_Y.
+Removed top 2 bits (of 16) from wire bci_ternary_core.$bci_ternary_core.v:127$shr$413_Y.
+Removed top 8 bits (of 32) from wire bci_ternary_core.$bci_ternary_core.v:307$neg$84_Y.
+Removed top 5 bits (of 16) from wire bci_ternary_core.$procmux$1360_Y.
+Removed top 1 bits (of 32) from wire bci_ternary_core.$2\tanh_q15$func$bci_ternary_core.v:316$24.xc[31:0]$398.
+Removed top 8 bits (of 32) from wire bci_ternary_core.dq8_abs.
+Removed top 8 bits (of 32) from wire bci_ternary_core.xs_cur.
+Removed top 1 bits (of 32) from wire bci_ternary_core.term1_reg.
+Removed top 1 bits (of 32) from wire bci_ternary_core.$0\tanh_q15$func$bci_ternary_core.v:316$24.xc[31:0]$386.
+
+2.9. Executing PEEPOPT pass (run peephole optimizers).
+
+2.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 0 unused cells and 19 unused wires.
+<suppressed ~1 debug messages>
+
+2.11. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module bci_ternary_core:
+  creating $macc model for $bci_ternary_core.v:101$neg$438 ($neg).
+  creating $macc model for $bci_ternary_core.v:101$neg$436 ($neg).
+  creating $macc model for $bci_ternary_core.v:101$neg$429 ($neg).
+  creating $macc model for $bci_ternary_core.v:144$sub$417 ($sub).
+  creating $macc model for $bci_ternary_core.v:130$sub$415 ($sub).
+  creating $macc model for $bci_ternary_core.v:127$add$414 ($add).
+  creating $macc model for $bci_ternary_core.v:127$sub$412 ($sub).
+  creating $macc model for $bci_ternary_core.v:125$add$409 ($add).
+  creating $macc model for $bci_ternary_core.v:125$sub$408 ($sub).
+  creating $macc model for $bci_ternary_core.v:123$add$405 ($add).
+  creating $macc model for $bci_ternary_core.v:121$neg$400 ($neg).
+  creating $macc model for $bci_ternary_core.v:316$add$394 ($add).
+  creating $macc model for $bci_ternary_core.v:316$add$393 ($add).
+  creating $macc model for $bci_ternary_core.v:130$sub$380 ($sub).
+  creating $macc model for $bci_ternary_core.v:127$add$379 ($add).
+  creating $macc model for $bci_ternary_core.v:127$sub$377 ($sub).
+  creating $macc model for $bci_ternary_core.v:125$add$374 ($add).
+  creating $macc model for $bci_ternary_core.v:125$sub$373 ($sub).
+  creating $macc model for $bci_ternary_core.v:123$add$370 ($add).
+  creating $macc model for $bci_ternary_core.v:121$neg$365 ($neg).
+  creating $macc model for $bci_ternary_core.v:101$neg$330 ($neg).
+  creating $macc model for $bci_ternary_core.v:101$neg$328 ($neg).
+  creating $macc model for $bci_ternary_core.v:302$sub$326 ($sub).
+  creating $macc model for $bci_ternary_core.v:101$neg$320 ($neg).
+  creating $macc model for $bci_ternary_core.v:101$neg$318 ($neg).
+  creating $macc model for $bci_ternary_core.v:101$neg$311 ($neg).
+  creating $macc model for $bci_ternary_core.v:101$neg$309 ($neg).
+  creating $macc model for $bci_ternary_core.v:290$sub$307 ($sub).
+  creating $macc model for $bci_ternary_core.v:159$neg$302 ($neg).
+  creating $macc model for $bci_ternary_core.v:159$neg$294 ($neg).
+  creating $macc model for $bci_ternary_core.v:159$neg$286 ($neg).
+  creating $macc model for $bci_ternary_core.v:159$neg$278 ($neg).
+  creating $macc model for $bci_ternary_core.v:729$add$269 ($add).
+  creating $macc model for $bci_ternary_core.v:729$add$267 ($add).
+  creating $macc model for $bci_ternary_core.v:720$add$261 ($add).
+  creating $macc model for $bci_ternary_core.v:714$add$260 ($add).
+  creating $macc model for $bci_ternary_core.v:702$add$257 ($add).
+  creating $macc model for $bci_ternary_core.v:698$add$254 ($add).
+  creating $macc model for $bci_ternary_core.v:695$add$253 ($add).
+  creating $macc model for $bci_ternary_core.v:693$add$251 ($add).
+  creating $macc model for $bci_ternary_core.v:671$add$245 ($add).
+  creating $macc model for $bci_ternary_core.v:671$add$242 ($add).
+  creating $macc model for $bci_ternary_core.v:651$add$224 ($add).
+  creating $macc model for $bci_ternary_core.v:639$sub$223 ($sub).
+  creating $macc model for $bci_ternary_core.v:631$add$221 ($add).
+  creating $macc model for $bci_ternary_core.v:631$add$219 ($add).
+  creating $macc model for $bci_ternary_core.v:631$add$217 ($add).
+  creating $macc model for $bci_ternary_core.v:620$add$208 ($add).
+  creating $macc model for $bci_ternary_core.v:620$add$206 ($add).
+  creating $macc model for $bci_ternary_core.v:620$add$204 ($add).
+  creating $macc model for $bci_ternary_core.v:574$add$194 ($add).
+  creating $macc model for $bci_ternary_core.v:559$add$189 ($add).
+  creating $macc model for $bci_ternary_core.v:544$add$184 ($add).
+  creating $macc model for $bci_ternary_core.v:518$add$174 ($add).
+  creating $macc model for $bci_ternary_core.v:516$add$173 ($add).
+  creating $macc model for $bci_ternary_core.v:494$add$162 ($add).
+  creating $macc model for $bci_ternary_core.v:474$add$155 ($add).
+  creating $macc model for $bci_ternary_core.v:466$sub$153 ($sub).
+  creating $macc model for $bci_ternary_core.v:465$neg$150 ($neg).
+  creating $macc model for $bci_ternary_core.v:465$sub$145 ($sub).
+  creating $macc model for $bci_ternary_core.v:458$sub$138 ($sub).
+  creating $macc model for $bci_ternary_core.v:450$sub$130 ($sub).
+  creating $macc model for $bci_ternary_core.v:320$neg$94 ($neg).
+  creating $macc model for $bci_ternary_core.v:312$add$92 ($add).
+  creating $macc model for $bci_ternary_core.v:311$add$90 ($add).
+  creating $macc model for $bci_ternary_core.v:307$neg$84 ($neg).
+  creating $macc model for $bci_ternary_core.v:302$add$79 ($add).
+  creating $macc model for $bci_ternary_core.v:299$neg$74 ($neg).
+  creating $macc model for $bci_ternary_core.v:298$sub$73 ($sub).
+  creating $macc model for $bci_ternary_core.v:296$add$71 ($add).
+  creating $macc model for $bci_ternary_core.v:295$neg$68 ($neg).
+  creating $macc model for $bci_ternary_core.v:293$add$64 ($add).
+  creating $macc model for $bci_ternary_core.v:292$sub$62 ($sub).
+  creating $macc model for $bci_ternary_core.v:290$add$61 ($add).
+  creating $macc model for $bci_ternary_core.v:289$neg$59 ($neg).
+  creating $macc model for $bci_ternary_core.v:288$sub$58 ($sub).
+  creating $macc model for $bci_ternary_core.v:285$add$53 ($add).
+  creating $macc model for $bci_ternary_core.v:277$add$50 ($add).
+  creating $macc model for $bci_ternary_core.v:273$add$46 ($add).
+  creating $macc model for $bci_ternary_core.v:273$add$45 ($add).
+  creating $macc model for $bci_ternary_core.v:273$add$44 ($add).
+  merging $macc model for $bci_ternary_core.v:273$add$44 into $bci_ternary_core.v:273$add$46.
+  merging $macc model for $bci_ternary_core.v:273$add$45 into $bci_ternary_core.v:273$add$46.
+  merging $macc model for $bci_ternary_core.v:620$add$204 into $bci_ternary_core.v:620$add$206.
+  merging $macc model for $bci_ternary_core.v:620$add$206 into $bci_ternary_core.v:620$add$208.
+  merging $macc model for $bci_ternary_core.v:631$add$217 into $bci_ternary_core.v:631$add$219.
+  merging $macc model for $bci_ternary_core.v:631$add$219 into $bci_ternary_core.v:631$add$221.
+  merging $macc model for $bci_ternary_core.v:671$add$242 into $bci_ternary_core.v:671$add$245.
+  merging $macc model for $bci_ternary_core.v:273$add$46 into $bci_ternary_core.v:693$add$251.
+  merging $macc model for $bci_ternary_core.v:125$sub$373 into $bci_ternary_core.v:125$add$374.
+  merging $macc model for $bci_ternary_core.v:316$add$393 into $bci_ternary_core.v:316$add$394.
+  merging $macc model for $bci_ternary_core.v:125$sub$408 into $bci_ternary_core.v:125$add$409.
+  creating $alu model for $macc $bci_ternary_core.v:296$add$71.
+  creating $alu model for $macc $bci_ternary_core.v:298$sub$73.
+  creating $alu model for $macc $bci_ternary_core.v:299$neg$74.
+  creating $alu model for $macc $bci_ternary_core.v:302$add$79.
+  creating $alu model for $macc $bci_ternary_core.v:307$neg$84.
+  creating $alu model for $macc $bci_ternary_core.v:311$add$90.
+  creating $alu model for $macc $bci_ternary_core.v:312$add$92.
+  creating $alu model for $macc $bci_ternary_core.v:320$neg$94.
+  creating $alu model for $macc $bci_ternary_core.v:450$sub$130.
+  creating $alu model for $macc $bci_ternary_core.v:458$sub$138.
+  creating $alu model for $macc $bci_ternary_core.v:465$sub$145.
+  creating $alu model for $macc $bci_ternary_core.v:465$neg$150.
+  creating $alu model for $macc $bci_ternary_core.v:466$sub$153.
+  creating $alu model for $macc $bci_ternary_core.v:474$add$155.
+  creating $alu model for $macc $bci_ternary_core.v:494$add$162.
+  creating $alu model for $macc $bci_ternary_core.v:516$add$173.
+  creating $alu model for $macc $bci_ternary_core.v:518$add$174.
+  creating $alu model for $macc $bci_ternary_core.v:544$add$184.
+  creating $alu model for $macc $bci_ternary_core.v:559$add$189.
+  creating $alu model for $macc $bci_ternary_core.v:574$add$194.
+  creating $alu model for $macc $bci_ternary_core.v:292$sub$62.
+  creating $alu model for $macc $bci_ternary_core.v:290$add$61.
+  creating $alu model for $macc $bci_ternary_core.v:289$neg$59.
+  creating $alu model for $macc $bci_ternary_core.v:288$sub$58.
+  creating $alu model for $macc $bci_ternary_core.v:639$sub$223.
+  creating $alu model for $macc $bci_ternary_core.v:651$add$224.
+  creating $alu model for $macc $bci_ternary_core.v:285$add$53.
+  creating $alu model for $macc $bci_ternary_core.v:695$add$253.
+  creating $alu model for $macc $bci_ternary_core.v:698$add$254.
+  creating $alu model for $macc $bci_ternary_core.v:702$add$257.
+  creating $alu model for $macc $bci_ternary_core.v:714$add$260.
+  creating $alu model for $macc $bci_ternary_core.v:720$add$261.
+  creating $alu model for $macc $bci_ternary_core.v:729$add$267.
+  creating $alu model for $macc $bci_ternary_core.v:729$add$269.
+  creating $alu model for $macc $bci_ternary_core.v:290$sub$307.
+  creating $alu model for $macc $bci_ternary_core.v:101$neg$309.
+  creating $alu model for $macc $bci_ternary_core.v:101$neg$311.
+  creating $alu model for $macc $bci_ternary_core.v:101$neg$318.
+  creating $alu model for $macc $bci_ternary_core.v:101$neg$320.
+  creating $alu model for $macc $bci_ternary_core.v:302$sub$326.
+  creating $alu model for $macc $bci_ternary_core.v:101$neg$328.
+  creating $alu model for $macc $bci_ternary_core.v:101$neg$330.
+  creating $alu model for $macc $bci_ternary_core.v:121$neg$365.
+  creating $alu model for $macc $bci_ternary_core.v:123$add$370.
+  creating $alu model for $macc $bci_ternary_core.v:277$add$50.
+  creating $alu model for $macc $bci_ternary_core.v:127$sub$377.
+  creating $alu model for $macc $bci_ternary_core.v:127$add$379.
+  creating $alu model for $macc $bci_ternary_core.v:130$sub$380.
+  creating $alu model for $macc $bci_ternary_core.v:293$add$64.
+  creating $alu model for $macc $bci_ternary_core.v:121$neg$400.
+  creating $alu model for $macc $bci_ternary_core.v:123$add$405.
+  creating $alu model for $macc $bci_ternary_core.v:295$neg$68.
+  creating $alu model for $macc $bci_ternary_core.v:127$sub$412.
+  creating $alu model for $macc $bci_ternary_core.v:127$add$414.
+  creating $alu model for $macc $bci_ternary_core.v:130$sub$415.
+  creating $alu model for $macc $bci_ternary_core.v:144$sub$417.
+  creating $alu model for $macc $bci_ternary_core.v:101$neg$429.
+  creating $alu model for $macc $bci_ternary_core.v:101$neg$436.
+  creating $alu model for $macc $bci_ternary_core.v:101$neg$438.
+  creating $macc cell for $bci_ternary_core.v:159$neg$302: $auto$alumacc.cc:427:replace_macc$2958
+  creating $macc cell for $bci_ternary_core.v:671$add$245: $auto$alumacc.cc:427:replace_macc$2959
+  creating $macc cell for $bci_ternary_core.v:693$add$251: $auto$alumacc.cc:427:replace_macc$2960
+  creating $macc cell for $bci_ternary_core.v:125$add$409: $auto$alumacc.cc:427:replace_macc$2961
+  creating $macc cell for $bci_ternary_core.v:620$add$208: $auto$alumacc.cc:427:replace_macc$2962
+  creating $macc cell for $bci_ternary_core.v:125$add$374: $auto$alumacc.cc:427:replace_macc$2963
+  creating $macc cell for $bci_ternary_core.v:631$add$221: $auto$alumacc.cc:427:replace_macc$2964
+  creating $macc cell for $bci_ternary_core.v:159$neg$278: $auto$alumacc.cc:427:replace_macc$2965
+  creating $macc cell for $bci_ternary_core.v:159$neg$286: $auto$alumacc.cc:427:replace_macc$2966
+  creating $macc cell for $bci_ternary_core.v:159$neg$294: $auto$alumacc.cc:427:replace_macc$2967
+  creating $macc cell for $bci_ternary_core.v:316$add$394: $auto$alumacc.cc:427:replace_macc$2968
+  creating $alu model for $bci_ternary_core.v:146$gt$420 ($gt): new $alu
+  creating $alu model for $bci_ternary_core.v:145$lt$418 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:126$lt$410 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:124$lt$406 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:122$lt$402 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:141$lt$397 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:140$gt$395 ($gt): new $alu
+  creating $alu model for $bci_ternary_core.v:126$lt$375 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:124$lt$371 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:122$lt$367 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:111$lt$158 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:110$gt$156 ($gt): new $alu
+  creating $alu model for $bci_ternary_core.v:464$ge$142 ($ge): new $alu
+  creating $alu model for $bci_ternary_core.v:456$ge$136 ($ge): merged with $bci_ternary_core.v:458$sub$138.
+  creating $alu model for $bci_ternary_core.v:448$ge$128 ($ge): new $alu
+  creating $alu model for $bci_ternary_core.v:442$ge$122 ($ge): new $alu
+  creating $alu model for $bci_ternary_core.v:323$gt$100 ($gt): new $alu
+  creating $alu model for $bci_ternary_core.v:322$gt$99 ($gt): new $alu
+  creating $alu model for $bci_ternary_core.v:309$lt$87 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:304$lt$80 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:301$lt$77 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:295$lt$67 ($lt): new $alu
+  creating $alu model for $bci_ternary_core.v:294$gt$65 ($gt): new $alu
+  creating $alu model for $bci_ternary_core.v:287$gt$56 ($gt): new $alu
+  creating $alu model for $bci_ternary_core.v:471$eq$154 ($eq): merged with $bci_ternary_core.v:465$sub$145.
+  creating $alu cell for $bci_ternary_core.v:287$gt$56: $auto$alumacc.cc:578:replace_alu$2992
+  creating $alu cell for $bci_ternary_core.v:294$gt$65: $auto$alumacc.cc:578:replace_alu$3003
+  creating $alu cell for $bci_ternary_core.v:295$lt$67: $auto$alumacc.cc:578:replace_alu$3016
+  creating $alu cell for $bci_ternary_core.v:301$lt$77: $auto$alumacc.cc:578:replace_alu$3023
+  creating $alu cell for $bci_ternary_core.v:304$lt$80: $auto$alumacc.cc:578:replace_alu$3030
+  creating $alu cell for $bci_ternary_core.v:309$lt$87: $auto$alumacc.cc:578:replace_alu$3037
+  creating $alu cell for $bci_ternary_core.v:322$gt$99: $auto$alumacc.cc:578:replace_alu$3044
+  creating $alu cell for $bci_ternary_core.v:323$gt$100: $auto$alumacc.cc:578:replace_alu$3057
+  creating $alu cell for $bci_ternary_core.v:442$ge$122: $auto$alumacc.cc:578:replace_alu$3070
+  creating $alu cell for $bci_ternary_core.v:448$ge$128: $auto$alumacc.cc:578:replace_alu$3083
+  creating $alu cell for $bci_ternary_core.v:464$ge$142: $auto$alumacc.cc:578:replace_alu$3096
+  creating $alu cell for $bci_ternary_core.v:110$gt$156: $auto$alumacc.cc:578:replace_alu$3109
+  creating $alu cell for $bci_ternary_core.v:111$lt$158: $auto$alumacc.cc:578:replace_alu$3122
+  creating $alu cell for $bci_ternary_core.v:122$lt$367: $auto$alumacc.cc:578:replace_alu$3129
+  creating $alu cell for $bci_ternary_core.v:124$lt$371: $auto$alumacc.cc:578:replace_alu$3136
+  creating $alu cell for $bci_ternary_core.v:126$lt$375: $auto$alumacc.cc:578:replace_alu$3143
+  creating $alu cell for $bci_ternary_core.v:140$gt$395: $auto$alumacc.cc:578:replace_alu$3150
+  creating $alu cell for $bci_ternary_core.v:141$lt$397: $auto$alumacc.cc:578:replace_alu$3163
+  creating $alu cell for $bci_ternary_core.v:122$lt$402: $auto$alumacc.cc:578:replace_alu$3170
+  creating $alu cell for $bci_ternary_core.v:124$lt$406: $auto$alumacc.cc:578:replace_alu$3177
+  creating $alu cell for $bci_ternary_core.v:126$lt$410: $auto$alumacc.cc:578:replace_alu$3184
+  creating $alu cell for $bci_ternary_core.v:145$lt$418: $auto$alumacc.cc:578:replace_alu$3191
+  creating $alu cell for $bci_ternary_core.v:146$gt$420: $auto$alumacc.cc:578:replace_alu$3198
+  creating $alu cell for $bci_ternary_core.v:101$neg$438: $auto$alumacc.cc:578:replace_alu$3211
+  creating $alu cell for $bci_ternary_core.v:101$neg$436: $auto$alumacc.cc:578:replace_alu$3214
+  creating $alu cell for $bci_ternary_core.v:101$neg$429: $auto$alumacc.cc:578:replace_alu$3217
+  creating $alu cell for $bci_ternary_core.v:144$sub$417: $auto$alumacc.cc:578:replace_alu$3220
+  creating $alu cell for $bci_ternary_core.v:130$sub$415: $auto$alumacc.cc:578:replace_alu$3223
+  creating $alu cell for $bci_ternary_core.v:127$add$414: $auto$alumacc.cc:578:replace_alu$3226
+  creating $alu cell for $bci_ternary_core.v:127$sub$412: $auto$alumacc.cc:578:replace_alu$3229
+  creating $alu cell for $bci_ternary_core.v:295$neg$68: $auto$alumacc.cc:578:replace_alu$3232
+  creating $alu cell for $bci_ternary_core.v:123$add$405: $auto$alumacc.cc:578:replace_alu$3235
+  creating $alu cell for $bci_ternary_core.v:121$neg$400: $auto$alumacc.cc:578:replace_alu$3238
+  creating $alu cell for $bci_ternary_core.v:293$add$64: $auto$alumacc.cc:578:replace_alu$3241
+  creating $alu cell for $bci_ternary_core.v:130$sub$380: $auto$alumacc.cc:578:replace_alu$3244
+  creating $alu cell for $bci_ternary_core.v:127$add$379: $auto$alumacc.cc:578:replace_alu$3247
+  creating $alu cell for $bci_ternary_core.v:127$sub$377: $auto$alumacc.cc:578:replace_alu$3250
+  creating $alu cell for $bci_ternary_core.v:277$add$50: $auto$alumacc.cc:578:replace_alu$3253
+  creating $alu cell for $bci_ternary_core.v:123$add$370: $auto$alumacc.cc:578:replace_alu$3256
+  creating $alu cell for $bci_ternary_core.v:121$neg$365: $auto$alumacc.cc:578:replace_alu$3259
+  creating $alu cell for $bci_ternary_core.v:101$neg$330: $auto$alumacc.cc:578:replace_alu$3262
+  creating $alu cell for $bci_ternary_core.v:101$neg$328: $auto$alumacc.cc:578:replace_alu$3265
+  creating $alu cell for $bci_ternary_core.v:302$sub$326: $auto$alumacc.cc:578:replace_alu$3268
+  creating $alu cell for $bci_ternary_core.v:101$neg$320: $auto$alumacc.cc:578:replace_alu$3271
+  creating $alu cell for $bci_ternary_core.v:101$neg$318: $auto$alumacc.cc:578:replace_alu$3274
+  creating $alu cell for $bci_ternary_core.v:101$neg$311: $auto$alumacc.cc:578:replace_alu$3277
+  creating $alu cell for $bci_ternary_core.v:101$neg$309: $auto$alumacc.cc:578:replace_alu$3280
+  creating $alu cell for $bci_ternary_core.v:290$sub$307: $auto$alumacc.cc:578:replace_alu$3283
+  creating $alu cell for $bci_ternary_core.v:729$add$269: $auto$alumacc.cc:578:replace_alu$3286
+  creating $alu cell for $bci_ternary_core.v:729$add$267: $auto$alumacc.cc:578:replace_alu$3289
+  creating $alu cell for $bci_ternary_core.v:720$add$261: $auto$alumacc.cc:578:replace_alu$3292
+  creating $alu cell for $bci_ternary_core.v:714$add$260: $auto$alumacc.cc:578:replace_alu$3295
+  creating $alu cell for $bci_ternary_core.v:702$add$257: $auto$alumacc.cc:578:replace_alu$3298
+  creating $alu cell for $bci_ternary_core.v:698$add$254: $auto$alumacc.cc:578:replace_alu$3301
+  creating $alu cell for $bci_ternary_core.v:695$add$253: $auto$alumacc.cc:578:replace_alu$3304
+  creating $alu cell for $bci_ternary_core.v:285$add$53: $auto$alumacc.cc:578:replace_alu$3307
+  creating $alu cell for $bci_ternary_core.v:651$add$224: $auto$alumacc.cc:578:replace_alu$3310
+  creating $alu cell for $bci_ternary_core.v:639$sub$223: $auto$alumacc.cc:578:replace_alu$3313
+  creating $alu cell for $bci_ternary_core.v:288$sub$58: $auto$alumacc.cc:578:replace_alu$3316
+  creating $alu cell for $bci_ternary_core.v:289$neg$59: $auto$alumacc.cc:578:replace_alu$3319
+  creating $alu cell for $bci_ternary_core.v:290$add$61: $auto$alumacc.cc:578:replace_alu$3322
+  creating $alu cell for $bci_ternary_core.v:292$sub$62: $auto$alumacc.cc:578:replace_alu$3325
+  creating $alu cell for $bci_ternary_core.v:574$add$194: $auto$alumacc.cc:578:replace_alu$3328
+  creating $alu cell for $bci_ternary_core.v:559$add$189: $auto$alumacc.cc:578:replace_alu$3331
+  creating $alu cell for $bci_ternary_core.v:544$add$184: $auto$alumacc.cc:578:replace_alu$3334
+  creating $alu cell for $bci_ternary_core.v:518$add$174: $auto$alumacc.cc:578:replace_alu$3337
+  creating $alu cell for $bci_ternary_core.v:516$add$173: $auto$alumacc.cc:578:replace_alu$3340
+  creating $alu cell for $bci_ternary_core.v:494$add$162: $auto$alumacc.cc:578:replace_alu$3343
+  creating $alu cell for $bci_ternary_core.v:474$add$155: $auto$alumacc.cc:578:replace_alu$3346
+  creating $alu cell for $bci_ternary_core.v:466$sub$153: $auto$alumacc.cc:578:replace_alu$3349
+  creating $alu cell for $bci_ternary_core.v:465$neg$150: $auto$alumacc.cc:578:replace_alu$3352
+  creating $alu cell for $bci_ternary_core.v:465$sub$145, $bci_ternary_core.v:471$eq$154: $auto$alumacc.cc:578:replace_alu$3355
+  creating $alu cell for $bci_ternary_core.v:458$sub$138, $bci_ternary_core.v:456$ge$136: $auto$alumacc.cc:578:replace_alu$3360
+  creating $alu cell for $bci_ternary_core.v:450$sub$130: $auto$alumacc.cc:578:replace_alu$3373
+  creating $alu cell for $bci_ternary_core.v:320$neg$94: $auto$alumacc.cc:578:replace_alu$3376
+  creating $alu cell for $bci_ternary_core.v:312$add$92: $auto$alumacc.cc:578:replace_alu$3379
+  creating $alu cell for $bci_ternary_core.v:311$add$90: $auto$alumacc.cc:578:replace_alu$3382
+  creating $alu cell for $bci_ternary_core.v:307$neg$84: $auto$alumacc.cc:578:replace_alu$3385
+  creating $alu cell for $bci_ternary_core.v:302$add$79: $auto$alumacc.cc:578:replace_alu$3388
+  creating $alu cell for $bci_ternary_core.v:299$neg$74: $auto$alumacc.cc:578:replace_alu$3391
+  creating $alu cell for $bci_ternary_core.v:298$sub$73: $auto$alumacc.cc:578:replace_alu$3394
+  creating $alu cell for $bci_ternary_core.v:296$add$71: $auto$alumacc.cc:578:replace_alu$3397
+  created 82 $alu and 11 $macc cells.
+
+2.12. Executing SHARE pass (SAT-based resource sharing).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+<suppressed ~6 debug messages>
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 646 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bci_ternary_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~343 debug messages>
+
+2.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bci_ternary_core.
+Performed a total of 0 changes.
+
+2.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 646 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Removed a total of 0 cells.
+
+2.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 17 unused cells and 42 unused wires.
+<suppressed ~19 debug messages>
+
+2.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bci_ternary_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~343 debug messages>
+
+2.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bci_ternary_core.
+Performed a total of 0 changes.
+
+2.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 629 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Removed a total of 0 cells.
+
+2.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+
+2.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.14. Executing MEMORY pass.
+
+2.14.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.14.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.14.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.14.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.14.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+
+2.14.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.14.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+
+2.14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+
+2.16. Executing OPT pass (performing simple optimizations).
+
+2.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+<suppressed ~248 debug messages>
+
+2.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 660 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 564 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+<suppressed ~292 debug messages>
+Removed a total of 96 cells.
+
+2.16.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$2927 ($adffe) from module bci_ternary_core (D = $0\div_rem[23:0] [0], Q = \div_rem [0]).
+
+2.16.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 46 unused cells and 320 unused wires.
+<suppressed ~47 debug messages>
+
+2.16.5. Rerunning OPT passes. (Removed registers in this run.)
+
+2.16.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+<suppressed ~3 debug messages>
+
+2.16.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 521 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 520 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.16.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.16.10. Finished fast OPT passes.
+
+2.17. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.18. Executing OPT pass (performing simple optimizations).
+
+2.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 520 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Removed a total of 0 cells.
+
+2.18.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bci_ternary_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~170 debug messages>
+
+2.18.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bci_ternary_core.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3765: { $auto$simple.cc:213:make_patterns_logic$2932 $auto$simple.cc:213:make_patterns_logic$2886 $auto$simple.cc:213:make_patterns_logic$2879 $auto$simple.cc:213:make_patterns_logic$2676 $auto$simple.cc:213:make_patterns_logic$2621 $auto$simple.cc:213:make_patterns_logic$2619 }
+    Consolidated identical input bits for $mux cell $procmux$1878:
+      Old ports: A=3'001, B=3'100, Y=$auto$wreduce.cc:514:run$2944 [2:0]
+      New ports: A=2'01, B=2'10, Y={ $auto$wreduce.cc:514:run$2944 [2] $auto$wreduce.cc:514:run$2944 [0] }
+      New connections: $auto$wreduce.cc:514:run$2944 [1] = 1'0
+    New ctrl vector for $pmux cell $procmux$1649: { $bci_ternary_core.v:262$eq$41_Y $procmux$1050_CMP }
+    New ctrl vector for $pmux cell $procmux$1618: $0\h_we[0:0]
+    New ctrl vector for $pmux cell $procmux$1845: { $0\out_valid[0:0] $0\h_we[0:0] }
+    New ctrl vector for $pmux cell $procmux$1705: { $0\out_valid[0:0] $auto$opt_reduce.cc:137:opt_pmux$3768 $0\h_we[0:0] $procmux$1028_CMP $procmux$1041_CMP }
+    New ctrl vector for $pmux cell $procmux$1761: { $procmux$1028_CMP $procmux$1041_CMP }
+    Consolidated identical input bits for $pmux cell $procmux$1904:
+      Old ports: A=4'0000, B=12'100001110101, Y=$procmux$1904_Y
+      New ports: A=3'000, B=9'100011001, Y={ $procmux$1904_Y [3] $procmux$1904_Y [1:0] }
+      New connections: $procmux$1904_Y [2] = $procmux$1904_Y [0]
+    New ctrl vector for $pmux cell $procmux$1276: { $procmux$1028_CMP $procmux$1041_CMP }
+    Consolidated identical input bits for $pmux cell $procmux$1729:
+      Old ports: A={ 2'10 $bci_ternary_core.v:542$add$182_Y [12:9] \row_cnt [3:0] 5'00000 }, B={ 1'1 $bci_ternary_core.v:557$add$187_Y [13:9] \row_cnt [3:0] 7'0000011 $bci_ternary_core.v:542$add$182_Y [12:9] \row_cnt [3:0] 5'00000 }, Y=$procmux$1729_Y
+      New ports: A={ 1'0 $bci_ternary_core.v:542$add$182_Y [12:9] }, B={ $bci_ternary_core.v:557$add$187_Y [13:9] 1'1 $bci_ternary_core.v:542$add$182_Y [12:9] }, Y=$procmux$1729_Y [13:9]
+      New connections: { $procmux$1729_Y [14] $procmux$1729_Y [8:0] } = { 1'1 \row_cnt [3:0] 5'00000 }
+    Consolidated identical input bits for $mux cell $procmux$1894:
+      Old ports: A=4'0101, B=4'1001, Y=$procmux$1894_Y
+      New ports: A=2'01, B=2'10, Y=$procmux$1894_Y [3:2]
+      New connections: $procmux$1894_Y [1:0] = 2'01
+    New ctrl vector for $pmux cell $procmux$1236: { $procmux$1237_CMP $procmux$1041_CMP }
+    New ctrl vector for $pmux cell $procmux$1195: $auto$opt_reduce.cc:137:opt_pmux$2497
+    Consolidated identical input bits for $pmux cell $procmux$2090:
+      Old ports: A={ 2'10 \row_cnt }, B={ 2'01 \row_cnt 2'00 \row_cnt }, Y=$procmux$2090_Y
+      New ports: A=2'10, B=4'0100, Y=$procmux$2090_Y [8:7]
+      New connections: $procmux$2090_Y [6:0] = \row_cnt
+    Consolidated identical input bits for $pmux cell $procmux$1774:
+      Old ports: A=3'001, B=6'011101, Y=$procmux$1774_Y
+      New ports: A=2'00, B=4'0110, Y=$procmux$1774_Y [2:1]
+      New connections: $procmux$1774_Y [0] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$1944:
+      Old ports: A=3'001, B=3'101, Y=$auto$wreduce.cc:514:run$2942 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$2942 [2]
+      New connections: $auto$wreduce.cc:514:run$2942 [1:0] = 2'01
+    New ctrl vector for $pmux cell $procmux$2107: { $0\out_valid[0:0] $auto$opt_reduce.cc:137:opt_pmux$3770 $0\h_we[0:0] $procmux$1028_CMP $procmux$1041_CMP }
+    Consolidated identical input bits for $pmux cell $procmux$2133:
+      Old ports: A={ 2'10 $bci_ternary_core.v:542$add$182_Y [12:9] \row_cnt [3:0] 3'000 }, B={ 1'1 $bci_ternary_core.v:557$add$187_Y [13:9] \row_cnt [3:0] 5'00011 $bci_ternary_core.v:542$add$182_Y [12:9] \row_cnt [3:0] 3'000 }, Y=$procmux$2133_Y
+      New ports: A={ 1'0 $bci_ternary_core.v:542$add$182_Y [12:9] }, B={ $bci_ternary_core.v:557$add$187_Y [13:9] 1'1 $bci_ternary_core.v:542$add$182_Y [12:9] }, Y=$procmux$2133_Y [11:7]
+      New connections: { $procmux$2133_Y [12] $procmux$2133_Y [6:0] } = { 1'1 \row_cnt [3:0] 3'000 }
+    Consolidated identical input bits for $mux cell $procmux$1764:
+      Old ports: A=3'010, B=3'100, Y=$procmux$1764_Y
+      New ports: A=2'01, B=2'10, Y=$procmux$1764_Y [2:1]
+      New connections: $procmux$1764_Y [0] = 1'0
+    New ctrl vector for $pmux cell $procmux$1418: { $procmux$1237_CMP $procmux$1041_CMP }
+    New ctrl vector for $pmux cell $procmux$1796: $auto$opt_reduce.cc:137:opt_pmux$3772
+    Consolidated identical input bits for $mux cell $procmux$1925:
+      Old ports: A=3'001, B=3'101, Y=$auto$wreduce.cc:514:run$2940 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$2940 [2]
+      New connections: $auto$wreduce.cc:514:run$2940 [1:0] = 2'01
+    Consolidated identical input bits for $mux cell $procmux$1392:
+      Old ports: A=4'0110, B=4'1000, Y=$procmux$1392_Y
+      New ports: A=2'01, B=2'10, Y={ $procmux$1392_Y [3] $procmux$1392_Y [1] }
+      New connections: { $procmux$1392_Y [2] $procmux$1392_Y [0] } = { $procmux$1392_Y [1] 1'0 }
+    Consolidated identical input bits for $mux cell $bci_ternary_core.v:319$ternary$93:
+      Old ports: A=16384, B=32'11111111111111111100000000000000, Y=$bci_ternary_core.v:319$ternary$93_Y
+      New ports: A=1'0, B=1'1, Y=$bci_ternary_core.v:319$ternary$93_Y [15]
+      New connections: { $bci_ternary_core.v:319$ternary$93_Y [31:16] $bci_ternary_core.v:319$ternary$93_Y [14:0] } = { $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] $bci_ternary_core.v:319$ternary$93_Y [15] 15'100000000000000 }
+  Optimizing cells in module \bci_ternary_core.
+    Consolidated identical input bits for $mux cell $procmux$2086:
+      Old ports: A=$procmux$2090_Y, B={ 6'110000 \row_cnt [2:0] }, Y=$0\bias_addr[8:0]
+      New ports: A={ $procmux$2090_Y [8:7] \row_cnt [6:3] }, B=6'110000, Y=$0\bias_addr[8:0] [8:3]
+      New connections: $0\bias_addr[8:0] [2:0] = \row_cnt [2:0]
+  Optimizing cells in module \bci_ternary_core.
+Performed a total of 25 changes.
+
+2.18.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 523 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 519 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+2.18.6. Executing OPT_SHARE pass.
+
+2.18.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$2805 ($adffe) from module bci_ternary_core (D = $0\rom_addr[12:0], Q = \rom_addr).
+
+2.18.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+2.18.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+<suppressed ~5 debug messages>
+
+2.18.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.18.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bci_ternary_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~163 debug messages>
+
+2.18.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bci_ternary_core.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3777: { $auto$simple.cc:213:make_patterns_logic$2585 $auto$simple.cc:213:make_patterns_logic$2583 $auto$simple.cc:213:make_patterns_logic$2577 $auto$simple.cc:213:make_patterns_logic$2573 $auto$simple.cc:213:make_patterns_logic$2571 $auto$simple.cc:213:make_patterns_logic$2565 $auto$simple.cc:213:make_patterns_logic$2550 $auto$simple.cc:213:make_patterns_logic$2548 $auto$simple.cc:213:make_patterns_logic$2543 $auto$simple.cc:213:make_patterns_logic$2541 $auto$simple.cc:213:make_patterns_logic$2539 $auto$simple.cc:213:make_patterns_logic$3774 $auto$simple.cc:213:make_patterns_logic$2514 }
+  Optimizing cells in module \bci_ternary_core.
+Performed a total of 1 changes.
+
+2.18.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 516 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Removed a total of 0 cells.
+
+2.18.14. Executing OPT_SHARE pass.
+
+2.18.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.18.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+2.18.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.18.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.18.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bci_ternary_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~163 debug messages>
+
+2.18.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bci_ternary_core.
+Performed a total of 0 changes.
+
+2.18.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 516 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Removed a total of 0 cells.
+
+2.18.22. Executing OPT_SHARE pass.
+
+2.18.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.18.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+
+2.18.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+
+2.18.26. Finished fast OPT passes. (There is nothing left to do.)
+
+2.19. Executing TECHMAP pass (map to technology primitives).
+
+2.19.1. Executing Verilog-2005 frontend: /opt/homebrew/Cellar/yosys/0.72/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/Cellar/yosys/0.72/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.19.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$constmap:53dd6ada2d45a8116ef2136a4476a16275b4fd66$paramod$962bb79c2a50a422516483c1c9c06046761917ac\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:7bac96c01623f0f51ccba2ba939bb741854c22b0$paramod$9cf036919d120dcd71f015c5c23ead98063a342b\_90_shift_ops_shr_shl_sshl_sshr for cells of type $sshl.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper maccmap for cells of type $macc_v2.
+  sub \vec4 [63:48] (16 bits, signed)
+  add { $bci_ternary_core.v:665$add$227_Y [6:4] $auto$alumacc.cc:594:replace_alu$3287 [8:5] 5'00000 } (12 bits, unsigned)
+  add { $bci_ternary_core.v:665$add$227_Y [6:4] $auto$alumacc.cc:594:replace_alu$3287 [8:5] 3'000 } (10 bits, unsigned)
+  add { $bci_ternary_core.v:665$add$227_Y [6:4] $auto$alumacc.cc:594:replace_alu$3287 [8:5] 2'00 } (9 bits, unsigned)
+  add \mv_acc (32 bits, signed)
+  add \t0 (32 bits, signed)
+  add \t1 (32 bits, signed)
+  add \t2 (32 bits, signed)
+  add \t3 (32 bits, signed)
+  add $0\sigmoid_q15$func$bci_ternary_core.v:143$25.ax[31:0]$391 [14:0] (15 bits, unsigned)
+  add 16'0101000000000000 (16 bits, unsigned)
+  add { \row_cnt 5'00000 } (12 bits, unsigned)
+  add { \row_cnt 3'000 } (10 bits, unsigned)
+  add { \row_cnt 2'00 } (9 bits, unsigned)
+  add 15'001011000000000 (15 bits, unsigned)
+  add $0\sigmoid_q15$func$bci_ternary_core.v:314$22.ax[31:0]$336 [14:0] (15 bits, unsigned)
+  add 16'0101000000000000 (16 bits, unsigned)
+  add { \row_cnt 5'00000 } (12 bits, unsigned)
+  add { \row_cnt 3'000 } (10 bits, unsigned)
+  add { \row_cnt 2'00 } (9 bits, unsigned)
+  add 15'010110000000000 (15 bits, unsigned)
+  sub \vec4 [15:0] (16 bits, signed)
+  sub \vec4 [31:16] (16 bits, signed)
+  sub \vec4 [47:32] (16 bits, signed)
+  add \px_reg (32 bits, unsigned)
+  add \ph_reg (32 bits, unsigned)
+  add { \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata [15] \bias_rdata } (32 bits, unsigned)
+Using template $paramod$795d817be7d199881e47de72f8a46d9f056cb4cd\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$3ace65afedd5f6a6849996376b6c02262a5f23eb\_90_alu for cells of type $alu.
+Using template $paramod$constmap:8bdd35068ffa0f848975a9a7bbba7ffc2441cdbf$paramod$0e47a2d0dc4527118c5c2011ae4a1ec0d600fc7b\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$03b53527b09ab3d29404888b7d241b299d7b96e4\_90_alu for cells of type $alu.
+Using template $paramod$cb2dab5a097a08ce9efdd288026d79b91b4d3d75\_90_alu for cells of type $alu.
+Using template $paramod$2653f68ddb8eab7b1907b4a20767b72a824a7a36\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$c6baa65225090ac0a120feab1b920965244aa496\_90_alu for cells of type $alu.
+Using template $paramod$b11d5f5bec617f6efdd6be3a75e387ea9f226d90\_90_alu for cells of type $alu.
+Using template $paramod$2a84225d7b5d243552618ab1001f0fd9349eaeb4\_90_alu for cells of type $alu.
+Using template $paramod$1a5a413262b52cda9137333dcc07aa34768ede57\_90_alu for cells of type $alu.
+Using template $paramod$b4349a3edf675db878906b934d445e13eefaddc7\_90_alu for cells of type $alu.
+Using template $paramod$9b8eb1bd6c22e5bc2c906d797c61755b8382a756\_90_alu for cells of type $alu.
+Using template $paramod$18758953033a248684fca091132383c69e9b5bef\_90_alu for cells of type $alu.
+Using template $paramod$0f0c7f9722065f88ae760beb128e51bb05ad3a1a\_90_alu for cells of type $alu.
+Using template $paramod$f76367b12570bf4f66fff5bb6ce8da2c8eb4a7aa\_90_alu for cells of type $alu.
+Using template $paramod$5d598e96e8e2f8bb013a1d84afe2a2e256a3ab4c\_90_alu for cells of type $alu.
+Using template $paramod$6f7505be1581691344366d970ffe1eb0e2499c02\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pmux.
+Using template $paramod$0528fd5ade9bec398b9635d837e598d88b2e08ce\_90_alu for cells of type $alu.
+Using template $paramod$3458901b73050227479c7cc0bf7280ae2a23f209\_90_alu for cells of type $alu.
+Using template $paramod$7b16819b516a037d220ff7463dffc76498bbb23b\_90_alu for cells of type $alu.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod$d4760b7db19732bc184e1f25461b32f5548a347a\_90_alu for cells of type $alu.
+Using template $paramod$90579471a6bf6bd40b5ef9b7e45de3774567ccf7\_90_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using template $paramod$45bda7aa09912e054059645cb80fb66f0c7f8a2d\_90_alu for cells of type $alu.
+Using template $paramod$cbe58998f6fcedc004d8a440591714dd228b2d8c\_90_alu for cells of type $alu.
+Using template $paramod$da031ae8b24a5b5fd0092025ec902fdd41a21587\_90_alu for cells of type $alu.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_90_alu for cells of type $alu.
+Using template $paramod$3a2994e7fb2bb40f4f276dbd9a2c73466b1c6a8f\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$3b7577489eb4433b1d5620cab7f3794743dee5ea\_90_alu for cells of type $alu.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$ebf89ea36a793f0f77858f212141d47c833068ad\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$e82d3fc1811c5751348a3964470632b35a435fc7\_90_alu for cells of type $alu.
+Using template $paramod$448756c9a9dfaa49080ce4b90c6cc182883e181f\_90_alu for cells of type $alu.
+Using template $paramod$44ded577d11c772e6324d94308245489e2be6fdc\_90_alu for cells of type $alu.
+Using template $paramod$eb7b10130dcc524c861990164c5c579e3444e29e\_90_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using template $paramod$619a7e60d42ca0996ea4b1b41bb5412f6a52141d\_90_alu for cells of type $alu.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$0f9ec1a5c604af8320b4d806039a9d64938c6a2d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001010 for cells of type $fa.
+Using template $paramod$091610cd349a68bd5539cffd7126f0d76e9bca00\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001011 for cells of type $fa.
+Using template $paramod$67e8f4b8dba01cd3d8fc718acd02276257d102de\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000110000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000110000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~14095 debug messages>
+
+2.20. Executing OPT pass (performing simple optimizations).
+
+2.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+<suppressed ~15235 debug messages>
+
+2.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 16575 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 15557 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 15206 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 15016 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14909 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14856 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14821 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14805 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14791 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14779 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14766 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14749 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14731 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14715 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14701 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14692 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14686 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 14684 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+<suppressed ~5673 debug messages>
+Removed a total of 1891 cells.
+
+2.20.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.20.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 1774 unused cells and 8384 unused wires.
+<suppressed ~1775 debug messages>
+
+2.20.5. Finished fast OPT passes.
+
+2.21. Executing ABC pass (technology mapping using ABC).
+
+2.21.1. Summary of detected clock domains:
+  15 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2522, arst=!\rst_n, srst={ }
+  33 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2732, arst=!\rst_n, srst={ }
+  24 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2898, arst=!\rst_n, srst={ }
+  4 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2757, arst=!\rst_n, srst={ }
+  61 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2883, arst=!\rst_n, srst={ }
+  103 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2788, arst=!\rst_n, srst={ }
+  7 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2865, arst=!\rst_n, srst={ }
+  29 cells in clk=\clk, en={ }, arst=!\rst_n, srst={ }
+  33 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$3764, arst=!\rst_n, srst={ }
+  643 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2502, arst=!\rst_n, srst={ }
+  45 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2506, arst=!\rst_n, srst={ }
+  168 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2511, arst=!\rst_n, srst={ }
+  286 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$3776, arst=!\rst_n, srst={ }
+  277 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2525, arst=!\rst_n, srst={ }
+  193 cells in clk=\clk, en=$0\out_valid[0:0], arst=!\rst_n, srst={ }
+  584 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2545, arst=!\rst_n, srst={ }
+  599 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2560, arst=!\rst_n, srst={ }
+  81 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2587, arst=!\rst_n, srst={ }
+  81 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2633, arst=!\rst_n, srst={ }
+  1546 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2606, arst=!\rst_n, srst={ }
+  58 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2678, arst=!\rst_n, srst={ }
+  43 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2687, arst=!\rst_n, srst={ }
+  153 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2706, arst=!\rst_n, srst={ }
+  65 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2712, arst=!\rst_n, srst={ }
+  149 cells in clk=\clk, en=$0\h_swap_pend[0:0], arst=!\rst_n, srst={ }
+  148 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2744, arst=!\rst_n, srst={ }
+  804 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2751, arst=!\rst_n, srst={ }
+  78 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2754, arst=!\rst_n, srst={ }
+  827 cells in clk=\clk, en=$0\x_we[0:0], arst=!\rst_n, srst={ }
+  40 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2779, arst=!\rst_n, srst={ }
+  23 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2803, arst=!\rst_n, srst={ }
+  42 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2855, arst=!\rst_n, srst={ }
+  116 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2913, arst=!\rst_n, srst={ }
+  4623 cells in clk=\clk, en=$0\ch_we[0:0], arst=!\rst_n, srst={ }
+  19 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2925, arst=!\rst_n, srst={ }
+  910 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2938, arst=!\rst_n, srst={ }
+
+2.21.2. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2522, asynchronously reset by !\rst_n
+
+2.21.3. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2732, asynchronously reset by !\rst_n
+
+2.21.4. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2898, asynchronously reset by !\rst_n
+
+2.21.5. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2757, asynchronously reset by !\rst_n
+
+2.21.6. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2883, asynchronously reset by !\rst_n
+
+2.21.7. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2788, asynchronously reset by !\rst_n
+
+2.21.8. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2865, asynchronously reset by !\rst_n
+
+2.21.9. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, asynchronously reset by !\rst_n
+
+2.21.10. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$3764, asynchronously reset by !\rst_n
+Replacing 1 occurrences of constant undef bits with constant zero bits
+
+2.21.11. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2502, asynchronously reset by !\rst_n
+
+2.21.12. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2506, asynchronously reset by !\rst_n
+
+2.21.13. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2511, asynchronously reset by !\rst_n
+
+2.21.14. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$3776, asynchronously reset by !\rst_n
+
+2.21.15. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2525, asynchronously reset by !\rst_n
+
+2.21.16. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $0\out_valid[0:0], asynchronously reset by !\rst_n
+
+2.21.17. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2545, asynchronously reset by !\rst_n
+
+2.21.18. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2560, asynchronously reset by !\rst_n
+
+2.21.19. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2587, asynchronously reset by !\rst_n
+
+2.21.20. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2633, asynchronously reset by !\rst_n
+
+2.21.21. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2606, asynchronously reset by !\rst_n
+
+2.21.22. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2678, asynchronously reset by !\rst_n
+
+2.21.23. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2687, asynchronously reset by !\rst_n
+
+2.21.23.1. Executed ABC.
+Extracted 14 gates and 29 wires to a netlist network with 15 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.23.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:        internal signals:        9
+ABC RESULTS:           input signals:       15
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+2.21.23.1. Executed ABC.
+Extracted 32 gates and 62 wires to a netlist network with 28 inputs and 14 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.23.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       13
+ABC RESULTS:              NAND cells:        3
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:       20
+ABC RESULTS:           input signals:       28
+ABC RESULTS:          output signals:       14
+Removing temp directory.
+
+2.21.24. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2706, asynchronously reset by !\rst_n
+
+2.21.24.1. Executed ABC.
+Extracted 23 gates and 40 wires to a netlist network with 16 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.24.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:        internal signals:       15
+ABC RESULTS:           input signals:       16
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+2.21.24.1. Executed ABC.
+Extracted 3 gates and 6 wires to a netlist network with 3 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.24.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+2.21.25. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2712, asynchronously reset by !\rst_n
+
+2.21.26. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $0\h_swap_pend[0:0], asynchronously reset by !\rst_n
+
+2.21.27. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2744, asynchronously reset by !\rst_n
+
+2.21.27.1. Executed ABC.
+Extracted 60 gates and 102 wires to a netlist network with 41 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       31
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:       56
+ABC RESULTS:           input signals:       41
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+2.21.28. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2751, asynchronously reset by !\rst_n
+
+2.21.29. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2754, asynchronously reset by !\rst_n
+
+2.21.29.1. Executed ABC.
+Extracted 102 gates and 171 wires to a netlist network with 67 inputs and 19 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.29.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       30
+ABC RESULTS:            ANDNOT cells:       14
+ABC RESULTS:              NAND cells:       17
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:       10
+ABC RESULTS:        internal signals:       85
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       19
+Removing temp directory.
+
+2.21.29.1. Executed ABC.
+Extracted 6 gates and 13 wires to a netlist network with 7 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.29.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+2.21.29.1. Executed ABC.
+Extracted 23 gates and 44 wires to a netlist network with 20 inputs and 11 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.29.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:              NAND cells:        3
+ABC RESULTS:               NOR cells:        5
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        6
+ABC RESULTS:        internal signals:       13
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+2.21.29.1. Executed ABC.
+Extracted 32 gates and 55 wires to a netlist network with 22 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.29.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       11
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:       11
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:       11
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+2.21.30. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $0\x_we[0:0], asynchronously reset by !\rst_n
+
+2.21.31. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2779, asynchronously reset by !\rst_n
+
+2.21.32. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2803, asynchronously reset by !\rst_n
+
+2.21.33. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2855, asynchronously reset by !\rst_n
+
+2.21.34. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2913, asynchronously reset by !\rst_n
+
+2.21.35. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $0\ch_we[0:0], asynchronously reset by !\rst_n
+
+2.21.36. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2925, asynchronously reset by !\rst_n
+
+2.21.37. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2938, asynchronously reset by !\rst_n
+
+2.21.37.1. Executed ABC.
+Extracted 627 gates and 776 wires to a netlist network with 147 inputs and 83 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       80
+ABC RESULTS:            ANDNOT cells:       25
+ABC RESULTS:               MUX cells:       39
+ABC RESULTS:              NAND cells:      107
+ABC RESULTS:               NOR cells:       16
+ABC RESULTS:               NOT cells:       17
+ABC RESULTS:                OR cells:       44
+ABC RESULTS:             ORNOT cells:        8
+ABC RESULTS:              XNOR cells:       42
+ABC RESULTS:               XOR cells:       20
+ABC RESULTS:              ZERO cells:        1
+ABC RESULTS:        internal signals:      546
+ABC RESULTS:           input signals:      147
+ABC RESULTS:          output signals:       83
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 29 gates and 49 wires to a netlist network with 20 inputs and 23 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:       16
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:        internal signals:        6
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:       23
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 136 gates and 253 wires to a netlist network with 117 inputs and 106 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       40
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:               NOR cells:        7
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:       36
+ABC RESULTS:        internal signals:       30
+ABC RESULTS:           input signals:      117
+ABC RESULTS:          output signals:      106
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 273 gates and 356 wires to a netlist network with 81 inputs and 23 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       71
+ABC RESULTS:            ANDNOT cells:        8
+ABC RESULTS:               MUX cells:        4
+ABC RESULTS:              NAND cells:       94
+ABC RESULTS:               NOR cells:        6
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:       26
+ABC RESULTS:             ORNOT cells:        7
+ABC RESULTS:              XNOR cells:        4
+ABC RESULTS:               XOR cells:       20
+ABC RESULTS:        internal signals:      252
+ABC RESULTS:           input signals:       81
+ABC RESULTS:          output signals:       23
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 245 gates and 368 wires to a netlist network with 123 inputs and 99 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       68
+ABC RESULTS:              NAND cells:        3
+ABC RESULTS:               NOR cells:        5
+ABC RESULTS:                OR cells:       29
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:               XOR cells:       60
+ABC RESULTS:        internal signals:      146
+ABC RESULTS:           input signals:      123
+ABC RESULTS:          output signals:       99
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 158 gates and 222 wires to a netlist network with 64 inputs and 32 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       30
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:       29
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:       31
+ABC RESULTS:        internal signals:      126
+ABC RESULTS:           input signals:       64
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 552 gates and 721 wires to a netlist network with 168 inputs and 119 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      100
+ABC RESULTS:            ANDNOT cells:       14
+ABC RESULTS:               MUX cells:       49
+ABC RESULTS:              NAND cells:       48
+ABC RESULTS:               NOR cells:       18
+ABC RESULTS:               NOT cells:        7
+ABC RESULTS:                OR cells:       30
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:              XNOR cells:       27
+ABC RESULTS:               XOR cells:       50
+ABC RESULTS:        internal signals:      434
+ABC RESULTS:           input signals:      168
+ABC RESULTS:          output signals:      119
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 552 gates and 754 wires to a netlist network with 201 inputs and 267 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      206
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:               XOR cells:      107
+ABC RESULTS:        internal signals:      286
+ABC RESULTS:           input signals:      201
+ABC RESULTS:          output signals:      267
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 66 gates and 101 wires to a netlist network with 34 inputs and 25 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       23
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        7
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:               XOR cells:       11
+ABC RESULTS:        internal signals:       42
+ABC RESULTS:           input signals:       34
+ABC RESULTS:          output signals:       25
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 77 gates and 124 wires to a netlist network with 46 inputs and 16 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       27
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:        9
+ABC RESULTS:               NOR cells:       11
+ABC RESULTS:               NOT cells:        4
+ABC RESULTS:                OR cells:        8
+ABC RESULTS:             ORNOT cells:        7
+ABC RESULTS:        internal signals:       62
+ABC RESULTS:           input signals:       46
+ABC RESULTS:          output signals:       16
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 1494 gates and 1822 wires to a netlist network with 326 inputs and 154 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      173
+ABC RESULTS:            ANDNOT cells:       16
+ABC RESULTS:               MUX cells:      107
+ABC RESULTS:              NAND cells:      469
+ABC RESULTS:               NOR cells:       31
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:                OR cells:      115
+ABC RESULTS:             ORNOT cells:       32
+ABC RESULTS:              XNOR cells:       64
+ABC RESULTS:               XOR cells:      124
+ABC RESULTS:        internal signals:     1342
+ABC RESULTS:           input signals:      326
+ABC RESULTS:          output signals:      154
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 54 gates and 69 wires to a netlist network with 13 inputs and 20 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        9
+ABC RESULTS:            ANDNOT cells:        6
+ABC RESULTS:               BUF cells:        1
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:        2
+ABC RESULTS:        internal signals:       36
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       20
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 35 gates and 49 wires to a netlist network with 13 inputs and 18 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       15
+ABC RESULTS:            ANDNOT cells:        5
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:                OR cells:        6
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:        internal signals:       18
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       18
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 149 gates and 208 wires to a netlist network with 58 inputs and 57 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       21
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       97
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:       93
+ABC RESULTS:           input signals:       58
+ABC RESULTS:          output signals:       57
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 33 gates and 100 wires to a netlist network with 67 inputs and 33 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       33
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 126 gates and 188 wires to a netlist network with 62 inputs and 18 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       29
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOR cells:        6
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:       20
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:       15
+ABC RESULTS:        internal signals:      108
+ABC RESULTS:           input signals:       62
+ABC RESULTS:          output signals:       18
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 141 gates and 167 wires to a netlist network with 25 inputs and 65 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       46
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:       22
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:       14
+ABC RESULTS:                OR cells:       13
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:              XNOR cells:       11
+ABC RESULTS:               XOR cells:        7
+ABC RESULTS:        internal signals:       77
+ABC RESULTS:           input signals:       25
+ABC RESULTS:          output signals:       65
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 787 gates and 921 wires to a netlist network with 132 inputs and 93 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      115
+ABC RESULTS:            ANDNOT cells:       27
+ABC RESULTS:               MUX cells:       45
+ABC RESULTS:              NAND cells:       90
+ABC RESULTS:               NOR cells:       13
+ABC RESULTS:               NOT cells:       16
+ABC RESULTS:                OR cells:       31
+ABC RESULTS:             ORNOT cells:       16
+ABC RESULTS:              XNOR cells:       22
+ABC RESULTS:               XOR cells:       17
+ABC RESULTS:              ZERO cells:        1
+ABC RESULTS:        internal signals:      696
+ABC RESULTS:           input signals:      132
+ABC RESULTS:          output signals:       93
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 47 gates and 76 wires to a netlist network with 29 inputs and 17 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       12
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:       10
+ABC RESULTS:        internal signals:       30
+ABC RESULTS:           input signals:       29
+ABC RESULTS:          output signals:       17
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 803 gates and 950 wires to a netlist network with 145 inputs and 17 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      155
+ABC RESULTS:            ANDNOT cells:       31
+ABC RESULTS:               MUX cells:       40
+ABC RESULTS:              NAND cells:      112
+ABC RESULTS:               NOR cells:       24
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:                OR cells:       45
+ABC RESULTS:             ORNOT cells:       13
+ABC RESULTS:              XNOR cells:       19
+ABC RESULTS:               XOR cells:       10
+ABC RESULTS:        internal signals:      788
+ABC RESULTS:           input signals:      145
+ABC RESULTS:          output signals:       17
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 37 gates and 59 wires to a netlist network with 21 inputs and 17 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:        5
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        9
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:       21
+ABC RESULTS:           input signals:       21
+ABC RESULTS:          output signals:       17
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 14 gates and 25 wires to a netlist network with 9 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:        6
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 36 gates and 53 wires to a netlist network with 16 inputs and 20 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       15
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:       17
+ABC RESULTS:           input signals:       16
+ABC RESULTS:          output signals:       20
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 103 gates and 131 wires to a netlist network with 27 inputs and 32 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       28
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:       13
+ABC RESULTS:               NOR cells:       13
+ABC RESULTS:               NOT cells:       14
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:       72
+ABC RESULTS:           input signals:       27
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 4452 gates and 4804 wires to a netlist network with 350 inputs and 310 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      661
+ABC RESULTS:            ANDNOT cells:      180
+ABC RESULTS:               MUX cells:      213
+ABC RESULTS:              NAND cells:      761
+ABC RESULTS:               NOR cells:       48
+ABC RESULTS:               NOT cells:       96
+ABC RESULTS:                OR cells:      315
+ABC RESULTS:             ORNOT cells:      118
+ABC RESULTS:              XNOR cells:      448
+ABC RESULTS:               XOR cells:      303
+ABC RESULTS:              ZERO cells:        1
+ABC RESULTS:        internal signals:     4144
+ABC RESULTS:           input signals:      350
+ABC RESULTS:          output signals:      310
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 11 gates and 22 wires to a netlist network with 11 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        8
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+2.21.37.1. Executed ABC.
+Extracted 887 gates and 985 wires to a netlist network with 97 inputs and 167 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      135
+ABC RESULTS:            ANDNOT cells:       38
+ABC RESULTS:               MUX cells:       43
+ABC RESULTS:              NAND cells:      321
+ABC RESULTS:               NOR cells:       10
+ABC RESULTS:               NOT cells:       37
+ABC RESULTS:                OR cells:       65
+ABC RESULTS:             ORNOT cells:       25
+ABC RESULTS:              XNOR cells:       74
+ABC RESULTS:               XOR cells:       87
+ABC RESULTS:        internal signals:      721
+ABC RESULTS:           input signals:       97
+ABC RESULTS:          output signals:      167
+Removing temp directory.
+Removing global temp directory.
+
+2.22. Executing OPT pass (performing simple optimizations).
+
+2.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+<suppressed ~17 debug messages>
+
+2.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 9387 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 9370 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Computing hashes of 9369 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+<suppressed ~54 debug messages>
+Removed a total of 18 cells.
+
+2.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$6279 ($_DFFE_PN0P_) from module bci_ternary_core.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$6820 ($_DFFE_PN0P_) from module bci_ternary_core.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3823 ($_DFFE_PN0P_) from module bci_ternary_core.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3800 ($_DFFE_PN0P_) from module bci_ternary_core.
+
+2.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 1 unused cells and 8630 unused wires.
+<suppressed ~12 debug messages>
+
+2.22.5. Rerunning OPT passes. (Removed registers in this run.)
+
+2.22.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bci_ternary_core.
+<suppressed ~8 debug messages>
+
+2.22.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bci_ternary_core'.
+Computing hashes of 9357 cells of `\bci_ternary_core'.
+Finding duplicate cells in `\bci_ternary_core'.
+Removed a total of 0 cells.
+
+2.22.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.22.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bci_ternary_core..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+2.22.10. Finished fast OPT passes.
+
+2.23. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `bci_ternary_core'. Setting top module to bci_ternary_core.
+
+2.23.1. Analyzing design hierarchy..
+Top module:  \bci_ternary_core
+
+2.23.2. Analyzing design hierarchy..
+Top module:  \bci_ternary_core
+Removed 0 unused modules.
+
+2.24. Printing statistics.
+
+=== bci_ternary_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     7412 wires
+    12630 wire bits
+      142 public wires
+     2878 public wire bits
+       43 ports
+      640 port bits
+     9357 cells
+      383   $_ANDNOT_
+     2173   $_AND_
+      679   $_DFFE_PN0P_
+        1   $_DFFE_PN1P_
+        6   $_DFF_PN0_
+      705   $_MUX_
+     2109   $_NAND_
+      256   $_NOR_
+      281   $_NOT_
+      257   $_ORNOT_
+      861   $_OR_
+      732   $_XNOR_
+      914   $_XOR_
+
+2.25. Executing CHECK pass (checking for obvious problems).
+Checking module bci_ternary_core...
+Found and reported 0 problems.
+
+3. Printing statistics.
+
+=== bci_ternary_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     7412 wires
+    12630 wire bits
+      142 public wires
+     2878 public wire bits
+       43 ports
+      640 port bits
+     9357 cells
+      383   $_ANDNOT_
+     2173   $_AND_
+      679   $_DFFE_PN0P_
+        1   $_DFFE_PN1P_
+        6   $_DFF_PN0_
+      705   $_MUX_
+     2109   $_NAND_
+      256   $_NOR_
+      281   $_NOT_
+      257   $_ORNOT_
+      861   $_OR_
+      732   $_XNOR_
+      914   $_XOR_
+
+4. Executing Liberty frontend: pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+
+5. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_1 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  cell sky130_fd_sc_hd__dlxtn_1 (noninv, pins=3, area=15.01) is a direct match for cell type $_DLATCH_N_.
+  cell sky130_fd_sc_hd__lpflow_inputisolatch_1 (noninv, pins=3, area=13.76) is a direct match for cell type $_DLATCH_P_.
+  cell sky130_fd_sc_hd__dlrtn_1 (noninv, pins=4, area=17.52) is a direct match for cell type $_DLATCH_NN0_.
+  cell sky130_fd_sc_hd__dlrtp_1 (noninv, pins=4, area=16.27) is a direct match for cell type $_DLATCH_PN0_.
+  final dff/dlatch cell mappings:
+    unmapped dff/dlatch cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    \sky130_fd_sc_hd__dlxtn_1 _DLATCH_N_ (.D( D), .GATE_N( E), .Q( Q));
+    \sky130_fd_sc_hd__lpflow_inputisolatch_1 _DLATCH_P_ (.D( D), .Q( Q), .SLEEP_B( E));
+    \sky130_fd_sc_hd__dlrtn_1 _DLATCH_NN0_ (.D( D), .GATE_N( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    \sky130_fd_sc_hd__dlrtp_1 _DLATCH_PN0_ (.D( D), .GATE( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+5.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF/DLATCH cells in module `\bci_ternary_core':
+  mapped 685 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+  mapped 1 $_DFF_PN1_ cells to \sky130_fd_sc_hd__dfstp_1 cells.
+
+6. Executing ABC pass (technology mapping using ABC).
+
+6.1. Summary of detected clock domains:
+  10037 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+6.2. Extracting gate netlist of module `\bci_ternary_core' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+6.2.1. Executed ABC.
+Extracted 9351 gates and 10413 wires to a netlist network with 1060 inputs and 686 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /var/folders/q5/0mhd3mr1323d54tkwjcdrtkr0000gn/T/yosys-liberty-scl-cache-501/yosys_merged_f946af35.scl 
+ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.2.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__a211o_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:       43
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_0 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:      109
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:      603
+ABC RESULTS:   sky130_fd_sc_hd__a221o_1 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:       41
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:       77
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:       38
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__a311o_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__a31o_1 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       79
+ABC RESULTS:   sky130_fd_sc_hd__a32o_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a41o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:      123
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:       77
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:      181
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_inputiso1p_1 cells:      126
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:      125
+ABC RESULTS:   sky130_fd_sc_hd__maj3_1 cells:      206
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:       85
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:      146
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:     1311
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:      107
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:      165
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:       34
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nand4bb_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:      846
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:       51
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:      126
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:       41
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__nor4bb_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2111a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__o211a_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:       45
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:       56
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:      731
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o221a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__o22a_1 cells:       26
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:       81
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__o311a_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_0 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__o31a_1 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:       74
+ABC RESULTS:   sky130_fd_sc_hd__o32a_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__o41a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:       71
+ABC RESULTS:   sky130_fd_sc_hd__or3b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__or4b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:      753
+ABC RESULTS:   sky130_fd_sc_hd__xnor3_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:      503
+ABC RESULTS:   sky130_fd_sc_hd__xor3_1 cells:        2
+ABC RESULTS:        internal signals:     8667
+ABC RESULTS:           input signals:     1060
+ABC RESULTS:          output signals:      686
+Removing temp directory.
+Removing global temp directory.
+Removed 26 unused cells and 9044 unused wires.
+
+7. Printing statistics.
+
+=== bci_ternary_core ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     7497        - wires
+     9838        - wire bits
+      126        - public wires
+     2467        - public wire bits
+       43        - ports
+      640        - port bits
+     8049 6.18E+04 cells
+        2   22.522   sky130_fd_sc_hd__a2111o_1
+        8   70.067   sky130_fd_sc_hd__a2111oi_0
+        7   61.309   sky130_fd_sc_hd__a211o_1
+       43   322.81   sky130_fd_sc_hd__a211oi_1
+        1    10.01   sky130_fd_sc_hd__a21bo_1
+       17  127.622   sky130_fd_sc_hd__a21boi_0
+      109  818.285   sky130_fd_sc_hd__a21o_1
+      603 3.02E+03   sky130_fd_sc_hd__a21oi_1
+       13  130.125   sky130_fd_sc_hd__a221o_1
+       41  359.094   sky130_fd_sc_hd__a221oi_1
+        4   40.038   sky130_fd_sc_hd__a222oi_1
+       77  674.397   sky130_fd_sc_hd__a22o_1
+       38  285.274   sky130_fd_sc_hd__a22oi_1
+        7   61.309   sky130_fd_sc_hd__a2bb2oi_1
+        5   50.048   sky130_fd_sc_hd__a311o_1
+       19   166.41   sky130_fd_sc_hd__a311oi_1
+       17  148.893   sky130_fd_sc_hd__a31o_1
+       79  494.224   sky130_fd_sc_hd__a31oi_1
+        6   60.058   sky130_fd_sc_hd__a32o_1
+        4   35.034   sky130_fd_sc_hd__a32oi_1
+        1    10.01   sky130_fd_sc_hd__a41o_1
+        7   61.309   sky130_fd_sc_hd__a41oi_1
+      123  769.488   sky130_fd_sc_hd__and2_0
+       77  481.712   sky130_fd_sc_hd__and3_1
+        1    8.758   sky130_fd_sc_hd__and3b_1
+        6    52.55   sky130_fd_sc_hd__and4_1
+      181  679.402   sky130_fd_sc_hd__clkinv_1
+      677 1.69E+04   sky130_fd_sc_hd__dfrtp_1
+        1   26.275   sky130_fd_sc_hd__dfstp_1
+      126  788.256   sky130_fd_sc_hd__lpflow_inputiso1p_1
+      125      782   sky130_fd_sc_hd__lpflow_isobufsrc_1
+      206 2.06E+03   sky130_fd_sc_hd__maj3_1
+       82  923.386   sky130_fd_sc_hd__mux2_1
+      146 1.46E+03   sky130_fd_sc_hd__mux2i_1
+        3   67.565   sky130_fd_sc_hd__mux4_2
+     1301 4.88E+03   sky130_fd_sc_hd__nand2_1
+      107  669.392   sky130_fd_sc_hd__nand2b_1
+      160  800.768   sky130_fd_sc_hd__nand3_1
+       18   135.13   sky130_fd_sc_hd__nand3b_1
+       34  212.704   sky130_fd_sc_hd__nand4_1
+        3   26.275   sky130_fd_sc_hd__nand4b_1
+        1   11.261   sky130_fd_sc_hd__nand4bb_1
+      846 3.18E+03   sky130_fd_sc_hd__nor2_1
+       51  319.056   sky130_fd_sc_hd__nor2b_1
+      126  630.605   sky130_fd_sc_hd__nor3_1
+       14  105.101   sky130_fd_sc_hd__nor3b_1
+       41  256.496   sky130_fd_sc_hd__nor4_1
+       10   87.584   sky130_fd_sc_hd__nor4b_1
+        1    10.01   sky130_fd_sc_hd__nor4bb_1
+        1   11.261   sky130_fd_sc_hd__o2111a_1
+        8   70.067   sky130_fd_sc_hd__o2111ai_1
+        6   60.058   sky130_fd_sc_hd__o211a_1
+       45  337.824   sky130_fd_sc_hd__o211ai_1
+       56  420.403   sky130_fd_sc_hd__o21a_1
+      731 3.66E+03   sky130_fd_sc_hd__o21ai_0
+        2   20.019   sky130_fd_sc_hd__o21ba_1
+        7    52.55   sky130_fd_sc_hd__o21bai_1
+        1   11.261   sky130_fd_sc_hd__o221a_1
+       21  183.926   sky130_fd_sc_hd__o221ai_1
+       26  227.718   sky130_fd_sc_hd__o22a_1
+       81  506.736   sky130_fd_sc_hd__o22ai_1
+        8   70.067   sky130_fd_sc_hd__o2bb2ai_1
+        3   30.029   sky130_fd_sc_hd__o311a_1
+       16  140.134   sky130_fd_sc_hd__o311ai_0
+       13  113.859   sky130_fd_sc_hd__o31a_1
+       74  555.533   sky130_fd_sc_hd__o31ai_1
+        7   70.067   sky130_fd_sc_hd__o32a_1
+        8   70.067   sky130_fd_sc_hd__o32ai_1
+        2   22.522   sky130_fd_sc_hd__o41a_1
+        7   61.309   sky130_fd_sc_hd__o41ai_1
+       71  444.176   sky130_fd_sc_hd__or3_1
+        1    8.758   sky130_fd_sc_hd__or3b_1
+       13   97.594   sky130_fd_sc_hd__or4_1
+        2   20.019   sky130_fd_sc_hd__or4b_1
+      753  6.6E+03   sky130_fd_sc_hd__xnor2_1
+        6   135.13   sky130_fd_sc_hd__xnor3_1
+      503 4.41E+03   sky130_fd_sc_hd__xor2_1
+        2   47.546   sky130_fd_sc_hd__xor3_1
+
+   Chip area for module '\bci_ternary_core': 61841.811200
+     of which used for sequential elements: 16967.523200 (27.44%)
+
+End of script. Logfile hash: b5db9ca179, time: 2.29s, user: 1.04s, system: 0.08s, MEM: 128.92 MB peak
+Yosys 0.72+post (git sha1 ce77108c5df1b0fb4cbe2edbc2953d702f792bff, Release, AppleClang clang++ 21.0.0.21000401)
+Time spent: 78% 2x abc (3 sec), 4% 72x opt_expr (0 sec), ...
