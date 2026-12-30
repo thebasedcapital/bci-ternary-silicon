@@ -74,6 +74,15 @@ Tested on `bci_ternary_soc_top.v` + `bci_ternary_core_v2.v` across 150 real Utah
 * 1-cycle synchronous SRAM read pipeline invariant across every `byte_lane` transition and hidden-state bank swap.
 * Atomic `!busy`-gated and strictly monotonic anti-rollback OTA overlay commits.
 
+### 5. v1 Physical Tape-Out Signoff & Real Human `DANDI:000954` Eval (`synth/v1_orfs/`, `bench/dandi000954/`)
+
+Full place-and-route, physical verification, and clinical human evaluation logs for the v1 core (`bci_ternary_core.v`):
+* **Sky130HD PnR (`OpenROAD 26Q4`, `synth/v1_orfs/6_report.json`):** `0.2069 mm^2` die (`48.9%` util, `13,860` active stdcells, `0` routing DRCs, `0` slew/cap/fanout DRVs).
+* **Foundry Physical DRC & LVS (`KLayout`):** **0 DRC violations** (`synth/v1_orfs/6_drc_count.rpt`), **LVS netlist match** (`synth/v1_orfs/6_lvs.log`).
+* **Post-Route Timing & VCD Power (`OpenSTA` @ `3.0 MHz`, `1.80 V`):** `Fmax = 78.92 MHz` (`26.8x` real-time margin), **`228 uW`** total logic power (`4.48 uJ / 20 ms bin`, `42.7 nW` leakage; `synth/v1_orfs/sta_vcd_3mhz.rpt`).
+* **Post-Route Gate-Level Sim (`6_final.v`):** `10` cal + `100` real `DANDI:000954` bins (`6.46M` gate cycles): **`max_int_diff = 0`**, `0` jitter (`synth/v1_orfs/postroute_gate_sim_100bins.log`).
+* **Real Human `DANDI:000954` Verilator RTL Eval (`bench/dandi000954/`):** `13` `held-in-minival` sessions (`1.31B` cycles, `max_int_diff = 0`) → **Hardware R^2 = `0.7940`**; `14` future-day `held-out-calib` sessions (`3.40B` cycles, zero retraining) → **`0.2972`** clean / **`0.1937`** under 20% mid-session channel dropout.
+
 ---
 
 ## Repository Structure
@@ -88,19 +97,22 @@ bci-ternary-silicon/
 │   ├── bci_ternary_core_v2_sky130hd_netlist.v  # Gate-level Sky130HD standard-cell netlist
 │   ├── synth_v1_v2.sh              # Yosys + ABC Sky130HD synthesis script
 │   ├── synth_v1_sky130hd.log       # v1 synthesis signoff log
-│   └── synth_v2_sky130hd.log       # v2 synthesis signoff log
+│   ├── synth_v2_sky130hd.log       # v2 synthesis signoff log
+│   └── v1_orfs/                    # v1 OpenROAD Sky130HD PnR, KLayout DRC/LVS, VCD STA & post-route sim logs
 ├── proofs/
 │   └── BCIRTLProofs.lean           # Machine-checked Lean 4.34.0 formal verification suite
 ├── sim/
 │   ├── tb_soc_top.cpp              # Verilator C++ harness with 0xDEADBEEF ROM poison
-│   └── run_soc_cosim.py            # Automated 4-suite cycle-accurate verification runner
+│   ├── run_soc_cosim.py            # Automated 4-suite cycle-accurate verification runner
+│   └── v1/                         # v1 Verilator testbench & 105k-bin deterministic regression generator
 └── bench/
     ├── closed_form_ternary_decoder.py          # Closed-form OTA patch solver and packer
     ├── unsupervised_manifold_and_physics.py    # Shift-add Q12 physics fusion reference
     ├── prepare_blind_dandi001201.py            # DANDI:001201 NWB loader and verifier
     ├── train_lock_blind001201.py               # Calibration-only weight lock script
     ├── run_v2_blind_ablation.py                # 12-session blind longitudinal benchmark
-    └── dandi001201_v2_ablation_results.json    # Full verified benchmark outputs
+    ├── dandi001201_v2_ablation_results.json    # Full verified benchmark outputs
+    └── dandi000954/                            # v1 real human DANDI:000954 RTL eval scripts, results & CorticalSiliconBench v1.0
 ```
 
 ---

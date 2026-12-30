@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 obj_dir/
 .DS_Store
+bench/blind_dandi001201/
+*.nwb
+*.bin
+ternary_real_model_data.rs
+
